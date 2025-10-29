@@ -1,0 +1,1553 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
+<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.428571; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font-style: inherit; font-variant-caps: inherit; font-weight: inherit; font-width: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-size-adjust: inherit; font-kerning: inherit; font-variant-alternates: inherit; font-variant-ligatures: inherit; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-variant-position: inherit; font-variant-emoji: inherit; font-feature-settings: inherit; font-optical-sizing: inherit; font-variation-settings: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; position: relative; }
+#write svg h1, #write svg h2, #write svg h3, #write svg h4, #write svg h5, #write svg h6, #write svg p { position: static; white-space: nowrap; overflow: visible; }
+foreignObject { overflow: visible; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+li p { orphans: 1; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right-width: 0px; border-right-style: none; border-right-color: currentcolor; background-color: inherit; }
+.CodeMirror-linenumber { -webkit-user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: medium; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom-width: 0px; border-bottom-style: none; border-bottom-color: currentcolor; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: medium; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.mermaid-svg { margin: auto; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.428571rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left-width: 28px; border-left-style: solid; border-left-color: transparent; border-right-width: 28px; border-right-style: solid; border-right-color: transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right-width: 8px; border-right-style: solid; border-right-color: transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left-width: 0.25em; border-left-style: solid; border-left-color: rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+</style>
+<style type='text/css'  id="style-codemirror">.CodeMirror { height: auto; }
+.CodeMirror.cm-s-inner { background: inherit; }
+.CodeMirror-scroll { overflow: auto hidden; z-index: 3; }
+.CodeMirror-gutter-filler, .CodeMirror-scrollbar-filler { background-color: rgb(255, 255, 255); }
+.CodeMirror-gutters { border-right-width: 1px; border-right-style: solid; border-right-color: rgb(221, 221, 221); background: inherit; white-space: nowrap; }
+.CodeMirror-linenumber { padding: 0px 3px 0px 5px; text-align: right; color: rgb(153, 153, 153); }
+.cm-s-inner .cm-keyword { color: rgb(119, 0, 136); }
+.cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: rgb(34, 17, 153); }
+.cm-s-inner .cm-number { color: rgb(17, 102, 68); }
+.cm-s-inner .cm-def { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-variable { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-variable-2 { color: rgb(0, 85, 170); }
+.cm-s-inner .cm-variable-3 { color: rgb(0, 136, 85); }
+.cm-s-inner .cm-string { color: rgb(170, 17, 17); }
+.cm-s-inner .cm-property { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-operator { color: rgb(152, 26, 26); }
+.cm-s-inner .cm-comment, .cm-s-inner.cm-comment { color: rgb(170, 85, 0); }
+.cm-s-inner .cm-string-2 { color: rgb(255, 85, 0); }
+.cm-s-inner .cm-meta { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-qualifier { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-builtin { color: rgb(51, 0, 170); }
+.cm-s-inner .cm-bracket { color: rgb(153, 153, 119); }
+.cm-s-inner .cm-tag { color: rgb(17, 119, 0); }
+.cm-s-inner .cm-attribute { color: rgb(0, 0, 204); }
+.cm-s-inner .cm-header, .cm-s-inner.cm-header { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-quote, .cm-s-inner.cm-quote { color: rgb(0, 153, 0); }
+.cm-s-inner .cm-hr, .cm-s-inner.cm-hr { color: rgb(153, 153, 153); }
+.cm-s-inner .cm-link, .cm-s-inner.cm-link { color: rgb(0, 0, 204); }
+.cm-negative { color: rgb(221, 68, 68); }
+.cm-positive { color: rgb(34, 153, 34); }
+.cm-header, .cm-strong { font-weight: 700; }
+.cm-del { text-decoration: line-through; }
+.cm-em { font-style: italic; }
+.cm-link { text-decoration: underline; }
+.cm-error { color: red; }
+.cm-invalidchar { color: red; }
+.cm-constant { color: rgb(38, 139, 210); }
+.cm-defined { color: rgb(181, 137, 0); }
+div.CodeMirror span.CodeMirror-matchingbracket { color: rgb(0, 255, 0); }
+div.CodeMirror span.CodeMirror-nonmatchingbracket { color: rgb(255, 34, 34); }
+.cm-s-inner .CodeMirror-activeline-background { background: inherit; }
+.CodeMirror { position: relative; overflow: hidden; }
+.CodeMirror-scroll { height: 100%; outline: 0px; position: relative; box-sizing: content-box; background: inherit; }
+.CodeMirror-sizer { position: relative; }
+.CodeMirror-gutter-filler, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-vscrollbar { position: absolute; z-index: 6; display: none; outline: 0px; }
+.CodeMirror-vscrollbar { right: 0px; top: 0px; overflow: hidden; }
+.CodeMirror-hscrollbar { bottom: 0px; left: 0px; overflow: auto hidden; }
+.CodeMirror-scrollbar-filler { right: 0px; bottom: 0px; }
+.CodeMirror-gutter-filler { left: 0px; bottom: 0px; }
+.CodeMirror-gutters { position: absolute; left: 0px; top: 0px; padding-bottom: 10px; z-index: 3; overflow-y: hidden; }
+.CodeMirror-gutter { white-space: normal; height: 100%; box-sizing: content-box; padding-bottom: 30px; margin-bottom: -32px; display: inline-block; }
+.CodeMirror-gutter-wrapper { position: absolute; z-index: 4; background: 0px 0px !important; border: medium !important; }
+.CodeMirror-gutter-background { position: absolute; top: 0px; bottom: 0px; z-index: 4; }
+.CodeMirror-gutter-elt { position: absolute; cursor: default; z-index: 4; }
+.CodeMirror-lines { cursor: text; }
+.CodeMirror pre { border-radius: 0px; border-width: 0px; background: 0px 0px; font-family: inherit; font-size: inherit; margin: 0px; white-space: pre; overflow-wrap: normal; color: inherit; z-index: 2; position: relative; overflow: visible; }
+.CodeMirror-wrap pre { overflow-wrap: break-word; white-space: pre-wrap; word-break: normal; }
+.CodeMirror-code pre { border-right-width: 30px; border-right-style: solid; border-right-color: transparent; width: fit-content; }
+.CodeMirror-wrap .CodeMirror-code pre { border-right-width: medium; border-right-style: none; border-right-color: currentcolor; width: auto; }
+.CodeMirror-linebackground { position: absolute; inset: 0px; z-index: 0; }
+.CodeMirror-linewidget { position: relative; z-index: 2; overflow: auto; }
+.CodeMirror-wrap .CodeMirror-scroll { overflow-x: hidden; }
+.CodeMirror-measure { position: absolute; width: 100%; height: 0px; overflow: hidden; visibility: hidden; }
+.CodeMirror-measure pre { position: static; }
+.CodeMirror div.CodeMirror-cursor { position: absolute; visibility: hidden; border-right-width: medium; border-right-style: none; border-right-color: currentcolor; width: 0px; }
+.CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+.CodeMirror-focused div.CodeMirror-cursor { visibility: inherit; }
+.cm-searching { background: rgba(255, 255, 0, 0.4); }
+span.cm-underlined { text-decoration: underline; }
+span.cm-strikethrough { text-decoration: line-through; }
+.cm-tw-syntaxerror { color: rgb(255, 255, 255); background-color: rgb(153, 0, 0); }
+.cm-tw-deleted { text-decoration: line-through; }
+.cm-tw-header5 { font-weight: 700; }
+.cm-tw-listitem:first-child { padding-left: 10px; }
+.cm-tw-box { border-style: solid; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-color: inherit; border-top-width: 0px !important; }
+.cm-tw-underline { text-decoration: underline; }
+@media print {
+  .CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+}
+
+</style>
+<style type='text/css'  id="style-theme_css">:root {
+  --mermaid-theme: night;
+}
+
+[lang='mermaid'] .label {
+  color: #333;
+}
+
+/* CSS Document */
+
+/** code highlight */
+
+.cm-s-inner .cm-variable,
+.cm-s-inner .cm-operator,
+.cm-s-inner .cm-property {
+    color: #b8bfc6;
+}
+
+.cm-s-inner .cm-keyword {
+    color: #C88FD0;
+}
+
+.cm-s-inner .cm-tag {
+    color: #7DF46A;
+}
+
+.cm-s-inner .cm-attribute {
+    color: #7575E4;
+}
+
+.CodeMirror div.CodeMirror-cursor {
+    border-left: 1px solid #b8bfc6;
+    z-index: 3;
+}
+
+.cm-s-inner .cm-string {
+    color: #D26B6B;
+}
+
+.cm-s-inner .cm-comment,
+.cm-s-inner.cm-comment {
+    color: #DA924A;
+}
+
+.cm-s-inner .cm-header,
+.cm-s-inner .cm-def,
+.cm-s-inner.cm-header,
+.cm-s-inner.cm-def {
+    color: #8d8df0;
+}
+
+.cm-s-inner .cm-quote,
+.cm-s-inner.cm-quote {
+    color: #57ac57;
+}
+
+.cm-s-inner .cm-hr {
+    color: #d8d5d5;
+}
+
+.cm-s-inner .cm-link {
+    color: #d3d3ef;
+}
+
+.cm-s-inner .cm-negative {
+    color: #d95050;
+}
+
+.cm-s-inner .cm-positive {
+    color: #50e650;
+}
+
+.cm-s-inner .cm-string-2 {
+    color: #f50;
+}
+
+.cm-s-inner .cm-meta,
+.cm-s-inner .cm-qualifier {
+    color: #b7b3b3;
+}
+
+.cm-s-inner .cm-builtin {
+    color: #f3b3f8;
+}
+
+.cm-s-inner .cm-bracket {
+    color: #997;
+}
+
+.cm-s-inner .cm-atom,
+.cm-s-inner.cm-atom {
+    color: #84B6CB;
+}
+
+.cm-s-inner .cm-number {
+    color: #64AB8F;
+}
+
+.cm-s-inner .cm-variable {
+    color: #b8bfc6;
+}
+
+.cm-s-inner .cm-variable-2 {
+    color: #9FBAD5;
+}
+
+.cm-s-inner .cm-variable-3 {
+    color: #1cc685;
+}
+
+.CodeMirror-selectedtext,
+.CodeMirror-selected {
+    background: #4a89dc;
+    color: #fff !important;
+    text-shadow: none;
+}
+
+.CodeMirror-gutters {
+    border-right: none;
+}
+
+/* CSS Document */
+
+/** markdown source **/
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property
+{
+    color: #cebcca;
+}
+
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor{
+    border-left: 3px solid #b8bfc6;
+}
+
+.cm-s-typora-default .cm-comment {
+    color: #9FB1FF;
+}
+
+.cm-s-typora-default .cm-string {
+    color: #A7A7D9
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+    color: #848695;
+    font-style: italic;
+}
+
+.cm-s-typora-default .cm-link {
+    color: #95B94B;
+}
+
+.cm-s-typora-default .CodeMirror-activeline-background {
+    background: rgba(51, 51, 51, 0.72);
+}
+
+.cm-s-typora-default .cm-comment, .cm-s-typora-default .cm-code {
+	color: #8aa1e1;
+}@import "";
+@import "";
+@import "";
+
+:root {
+    --bg-color:  #363B40;
+    --side-bar-bg-color: #2E3033;
+    --text-color: #b8bfc6;
+
+    --select-text-bg-color:#4a89dc;
+
+    --item-hover-bg-color: #0a0d16;
+    --control-text-color: #b7b7b7;
+    --control-text-hover-color: #eee;
+    --window-border: 1px solid #555;
+
+    --active-file-bg-color: rgb(34, 34, 34);
+    --active-file-border-color: #8d8df0;
+
+    --primary-color: #a3d5fe;
+
+    --active-file-text-color: white;
+    --item-hover-bg-color: #70717d;
+    --item-hover-text-color: white;
+    --primary-color: #6dc1e7;
+
+    --rawblock-edit-panel-bd: #333;
+
+    --search-select-bg-color: #428bca;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+html,
+body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    background: #363B40;
+    background: var(--bg-color);
+    fill: currentColor;
+    line-height: 1.625rem;
+}
+
+#write {
+    max-width: 914px;
+}
+
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1024px;
+	}
+}
+
+@media only screen and (min-width: 1800px) {
+	#write {
+		max-width: 1200px;
+	}
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+div.code-tooltip-content {
+    color: #b8bfc6;
+    border-color: transparent;
+}
+
+div.code-tooltip,
+.md-hover-tip .md-arrow:after {
+    background: #333;
+}
+
+.native-window #md-notification {
+    border: 1px solid #70717d;
+}
+
+.popover.bottom > .arrow:after {
+    border-bottom-color: #333;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+    font-family: "Helvetica Neue", Helvetica, Arial, 'Segoe UI Emoji', 'SF Pro',  sans-serif;
+}
+
+hr {
+    height: 2px;
+    border: 0;
+    margin: 24px 0 !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Lucida Grande", "Corbel", sans-serif;
+    font-weight: normal;
+    clear: both;
+    -ms-word-wrap: break-word;
+    word-wrap: break-word;
+    margin: 0;
+    padding: 0;
+    color: #DEDEDE
+}
+
+h1 {
+    font-size: 2.5rem;
+    /* 36px */
+    line-height: 2.75rem;
+    /* 40px */
+    margin-bottom: 1.5rem;
+    /* 24px */
+    letter-spacing: -1.5px;
+}
+
+h2 {
+    font-size: 1.63rem;
+    /* 24px */
+    line-height: 1.875rem;
+    /* 30px */
+    margin-bottom: 1.5rem;
+    /* 24px */
+    letter-spacing: -1px;
+    font-weight: bold;
+}
+
+h3 {
+    font-size: 1.17rem;
+    /* 18px */
+    line-height: 1.5rem;
+    /* 24px */
+    margin-bottom: 1.5rem;
+    /* 24px */
+    letter-spacing: -1px;
+    font-weight: bold;
+}
+
+h4 {
+    font-size: 1.12rem;
+    /* 16px */
+    line-height: 1.375rem;
+    /* 22px */
+    margin-bottom: 1.5rem;
+    /* 24px */
+    color: white;
+}
+
+h5 {
+    font-size: 0.97rem;
+    /* 16px */
+    line-height: 1.25rem;
+    /* 22px */
+    margin-bottom: 1.5rem;
+    /* 24px */
+    font-weight: bold;
+}
+
+h6 {
+    font-size: 0.93rem;
+    /* 16px */
+    line-height: 1rem;
+    /* 16px */
+    margin-bottom: 0.75rem;
+    color: white;
+}
+
+@media (min-width: 980px) {
+    h3.md-focus:before,
+    h4.md-focus:before,
+    h5.md-focus:before,
+    h6.md-focus:before {
+        color: #ddd;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        position: absolute;
+        left: -1.642857143rem;
+        top: .357142857rem;
+        float: left;
+        font-size: 9px;
+        padding-left: 2px;
+        padding-right: 2px;
+        vertical-align: bottom;
+        font-weight: normal;
+        line-height: normal;
+    }
+
+    h3.md-focus:before {
+        content: 'h3';
+    }
+
+    h4.md-focus:before {
+        content: 'h4';
+    }
+
+    h5.md-focus:before {
+        content: 'h5';
+        top: 0px;
+    }
+
+    h6.md-focus:before {
+        content: 'h6';
+        top: 0px;
+    }
+}
+
+a {
+    text-decoration: none;
+    outline: 0;
+}
+
+a:hover {
+    outline: 0;
+}
+
+a:focus {
+    outline: thin dotted;
+}
+
+sup.md-footnote {
+    background-color: #555;
+    color: #ddd;
+}
+
+p {
+    -ms-word-wrap: break-word;
+    word-wrap: break-word;
+}
+
+p,
+ul,
+dd,
+ol,
+hr,
+address,
+pre,
+table,
+iframe,
+.wp-caption,
+.wp-audio-shortcode,
+.wp-video-shortcode {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    /* 24px */
+}
+
+audio:not([controls]) {
+    display: none;
+}
+
+[hidden] {
+    display: none;
+}
+
+::-moz-selection {
+    background: #4a89dc;
+    color: #fff;
+    text-shadow: none;
+}
+
+*.in-text-selection,
+::selection {
+    background: #4a89dc;
+    color: #fff;
+    text-shadow: none;
+}
+
+ul,
+ol {
+    padding: 0 0 0 1.875rem;
+    /* 30px */
+}
+
+ul {
+    list-style: square;
+}
+
+ol {
+    list-style: decimal;
+}
+
+ul ul,
+ol ol,
+ul ol,
+ol ul {
+    margin: 0;
+}
+
+b,
+th,
+dt,
+strong {
+    font-weight: bold;
+}
+
+i,
+em,
+dfn,
+cite {
+    font-style: italic;
+}
+
+blockquote {
+    padding-left: 1.875rem;
+    margin: 0 0 1.875rem 1.875rem;
+    border-left: solid 2px #474d54;
+    padding-left: 30px;
+    margin-top: 35px;
+}
+
+pre,
+code,
+kbd,
+tt,
+var {
+    font-size: 0.875em;
+    font-family: Monaco, Consolas, "Andale Mono", "DejaVu Sans Mono", monospace;
+}
+
+code,
+tt,
+var {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+kbd {
+    padding: 2px 4px;
+    font-size: 90%;
+    color: #fff;
+    background-color: #333;
+    border-radius: 3px;
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,.25);
+}
+
+pre.md-fences {
+    padding: 10px 10px 10px 30px;
+    margin-bottom: 20px;
+    background: #333;
+}
+
+.CodeMirror-gutters {
+    background: #333;
+    border-right: 1px solid transparent;
+}
+
+.enable-diagrams pre.md-fences[lang="sequence"] .code-tooltip,
+.enable-diagrams pre.md-fences[lang="flow"] .code-tooltip,
+.enable-diagrams pre.md-fences[lang="mermaid"] .code-tooltip {
+    bottom: -2.2em;
+    right: 4px;
+}
+
+code,
+kbd,
+tt,
+var {
+    padding: 2px 5px;
+}
+
+table {
+    max-width: 100%;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+th,
+td {
+    padding: 5px 10px;
+    vertical-align: top;
+}
+
+a {
+    -webkit-transition: all .2s ease-in-out;
+    transition: all .2s ease-in-out;
+}
+
+hr {
+    background: #474d54;
+    /* variable */
+}
+
+h1 {
+    margin-top: 2em;
+}
+
+a {
+    color: #e0e0e0;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #fff;
+}
+
+.md-inline-math script {
+    color: #81b1db;
+}
+
+b,
+th,
+dt,
+strong {
+    color: #DEDEDE;
+    /* variable */
+}
+
+mark {
+    background: #D3D40E;
+}
+
+blockquote {
+    color: #9DA2A6;
+}
+
+table a {
+    color: #DEDEDE;
+    /* variable */
+}
+
+th,
+td {
+    border: solid 1px #474d54;
+    /* variable */
+}
+
+.task-list {
+    padding-left: 0;
+}
+
+.md-task-list-item {
+    padding-left: 1.25rem;
+}
+
+.md-task-list-item > input {
+    top: auto;
+}
+
+.md-task-list-item > input:before {
+    content: "";
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    vertical-align: middle;
+    text-align: center;
+    border: 1px solid #b8bfc6;
+    background-color: #363B40;
+    margin-top: -0.4rem;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before {
+    content: '\221A';
+    /*◘*/
+    font-size: 0.625rem;
+    line-height: 0.625rem;
+    color: #DEDEDE;
+}
+
+/** quick open **/
+.auto-suggest-container {
+    border: 0px;
+    background-color: #525C65;
+}
+
+#typora-quick-open {
+    background-color: #525C65;
+}
+
+#typora-quick-open input{
+    background-color: #525C65;
+    border: 0;
+    border-bottom: 1px solid grey;
+}
+
+.typora-quick-open-item {
+    background-color: inherit;
+    color: inherit;
+}
+
+.typora-quick-open-item.active,
+.typora-quick-open-item:hover {
+    background-color: #4D8BDB;
+    color: white;
+}
+
+.typora-quick-open-item:hover {
+    background-color: rgba(77, 139, 219, 0.8);
+}
+
+.typora-search-spinner > div {
+  background-color: #fff;
+}
+
+#write pre.md-meta-block {
+    border-bottom: 1px dashed #ccc;
+    background: transparent;
+    padding-bottom: 0.6em;
+    line-height: 1.6em;
+}
+
+.btn,
+.btn .btn-default {
+    background: transparent;
+    color: #b8bfc6;
+}
+
+.ty-table-edit {
+    border-top: 1px solid gray;
+    background-color: #363B40;
+}
+
+.popover-title {
+    background: transparent;
+}
+
+.md-image>.md-meta {
+    color: #BBBBBB;
+    background: transparent;
+}
+
+.md-expand.md-image>.md-meta {
+    color: #DDD;
+}
+
+#write>h3:before,
+#write>h4:before,
+#write>h5:before,
+#write>h6:before {
+    border: none;
+    border-radius: 0px;
+    color: #888;
+    text-decoration: underline;
+    left: -1.4rem;
+    top: 0.2rem;
+}
+
+#write>h3.md-focus:before {
+    top: 2px;
+}
+
+#write>h4.md-focus:before {
+    top: 2px;
+}
+
+.md-toc-item {
+    color: #A8C2DC;
+}
+
+#write div.md-toc-tooltip {
+    background-color: #363B40;
+}
+
+.dropdown-menu .btn:hover,
+.dropdown-menu .btn:focus,
+.md-toc .btn:hover,
+.md-toc .btn:focus {
+    color: white;
+    background: black;
+}
+
+#toc-dropmenu {
+    background: rgba(50, 54, 59, 0.93);
+    border: 1px solid rgba(253, 253, 253, 0.15);
+}
+
+#toc-dropmenu .divider {
+    background-color: #9b9b9b;
+}
+
+.outline-expander:before {
+    top: 2px;
+}
+
+#typora-sidebar {
+    box-shadow: none;
+    border-right: 1px dashed;
+    border-right: none;
+}
+
+.sidebar-tabs {
+    border-bottom:0;
+}
+
+#typora-sidebar:hover .outline-title-wrapper {
+    border-left: 1px dashed;
+}
+
+.outline-title-wrapper .btn {
+    color: inherit;
+}
+
+.outline-item:hover {
+    border-color: #363B40;
+    background-color: #363B40;
+    color: white;
+}
+
+h1.md-focus .md-attr,
+h2.md-focus .md-attr,
+h3.md-focus .md-attr,
+h4.md-focus .md-attr,
+h5.md-focus .md-attr,
+h6.md-focus .md-attr,
+.md-header-span .md-attr {
+    color: #8C8E92;
+    display: inline;
+}
+
+.md-comment {
+    color: #5a95e3;
+    opacity: 0.8;
+}
+
+.md-inline-math svg {
+    color: #b8bfc6;
+}
+
+#math-inline-preview .md-arrow:after {
+    background: black;
+}
+
+.modal-content {
+    background: var(--bg-color);
+    border: 0;
+}
+
+.modal-title {
+    font-size: 1.5em;
+}
+
+.modal-content input {
+    background-color: rgba(26, 21, 21, 0.51);
+    color: white;
+}
+
+.modal-content .input-group-addon {
+    color: white;
+}
+
+.modal-backdrop {
+    background-color: rgba(174, 174, 174, 0.7);
+}
+
+.modal-content .btn-primary {
+    border-color: var(--primary-color);
+}
+
+.md-table-resize-popover {
+    background-color: #333;
+}
+
+.form-inline .input-group .input-group-addon {
+    color: white;
+}
+
+#md-searchpanel {
+    border-bottom: 1px dashed grey;
+}
+
+/** UI for electron */
+
+.context-menu,
+#spell-check-panel,
+#footer-word-count-info {
+    background-color: #42464A;
+}
+
+.context-menu.dropdown-menu .divider,
+.dropdown-menu .divider {
+    background-color: #777777;
+    opacity: 1;
+}
+
+footer {
+    color: inherit;
+}
+
+@media (max-width: 1000px) {
+    footer {
+        border-top: none;
+    }
+    footer:hover {
+        color: inherit;
+    }
+}
+
+#file-info-file-path .file-info-field-value:hover {
+    background-color: #555;
+    color: #dedede;
+}
+
+.megamenu-content,
+.megamenu-opened header {
+    background: var(--bg-color);
+}
+
+.megamenu-menu-panel h2,
+.megamenu-menu-panel h1,
+.long-btn {
+    color: inherit;
+}
+
+.megamenu-menu-panel input[type='text'] {
+    background: inherit;
+    border: 0;
+    border-bottom: 1px solid;
+}
+
+#recent-file-panel-action-btn {
+    background: inherit;
+    border: 1px grey solid;
+}
+
+.megamenu-menu-panel .dropdown-menu > li > a {
+    color: inherit;
+    background-color: #2F353A;
+    text-decoration: none;
+}
+
+.megamenu-menu-panel table td:nth-child(1) {
+    color: inherit;
+    font-weight: bold;
+}
+
+.megamenu-menu-panel tbody tr:hover td:nth-child(1) {
+    color: white;
+}
+
+.modal-footer .btn-default, 
+.modal-footer .btn-primary,
+.modal-footer .btn-default:not(:hover) {
+    border: 1px solid;
+    border-color: transparent;
+}
+
+.btn-primary {
+    color: white;
+}
+
+.btn-default:hover, .btn-default:focus, .btn-default.focus, .btn-default:active, .btn-default.active, .open > .dropdown-toggle.btn-default {
+    color: white;
+    border: 1px solid #ddd;
+    background-color: inherit;
+}
+
+.modal-header {
+    border-bottom: 0;
+}
+
+.modal-footer {
+    border-top: 0;
+}
+
+#recent-file-panel tbody tr:nth-child(2n-1) {
+    background-color: transparent !important;
+}
+
+.megamenu-menu-panel tbody tr:hover td:nth-child(2) {
+    color: inherit;
+}
+
+.megamenu-menu-panel .btn {
+    border: 1px solid #eee;
+    background: transparent;
+}
+
+.mouse-hover .toolbar-icon.btn:hover,
+#w-full.mouse-hover,
+#w-pin.mouse-hover {
+    background-color: inherit;
+}
+
+.typora-node::-webkit-scrollbar {
+    width: 5px;
+}
+
+.typora-node::-webkit-scrollbar-thumb:vertical {
+    background: rgba(250, 250, 250, 0.3);
+}
+
+.typora-node::-webkit-scrollbar-thumb:vertical:active {
+    background: rgba(250, 250, 250, 0.5);
+}
+
+#w-unpin {
+    background-color: #4182c4;
+}
+
+#top-titlebar, #top-titlebar * {
+    color: var(--item-hover-text-color);
+}
+
+.typora-sourceview-on #toggle-sourceview-btn,
+#footer-word-count:hover,
+.ty-show-word-count #footer-word-count {
+    background: #333333;
+}
+
+#toggle-sourceview-btn:hover {
+    color: #eee;
+    background: #333333;
+}
+
+/** focus mode */
+.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) * {
+    color: #686868 !important;
+}
+
+.on-focus-mode .md-end-block:not(.md-focus) img,
+.on-focus-mode .md-task-list-item:not(.md-focus-container)>input {
+    opacity: #686868 !important;
+}
+
+.on-focus-mode li[cid]:not(.md-focus-container){
+    color: #686868;
+}
+
+.on-focus-mode .md-fences.md-focus .CodeMirror-code>*:not(.CodeMirror-activeline) *,
+.on-focus-mode .CodeMirror.cm-s-inner:not(.CodeMirror-focused) * {
+    color: #686868 !important;
+}
+
+.on-focus-mode .md-focus,
+.on-focus-mode .md-focus-container {
+    color: #fff;
+}
+
+.on-focus-mode #typora-source .CodeMirror-code>*:not(.CodeMirror-activeline) * {
+    color: #686868 !important;
+}
+
+
+/*diagrams*/
+#write .md-focus .md-diagram-panel {
+    border: 1px solid #ddd;
+    margin-left: -1px;
+    width: calc(100% + 2px);
+}
+
+/*diagrams*/
+#write .md-focus.md-fences-with-lineno .md-diagram-panel {
+    margin-left: auto;
+}
+
+.md-diagram-panel-error {
+    color: #f1908e;
+}
+
+.active-tab-files #info-panel-tab-file,
+.active-tab-files #info-panel-tab-file:hover,
+.active-tab-outline #info-panel-tab-outline,
+.active-tab-outline #info-panel-tab-outline:hover {
+    color: #eee;
+}
+
+.sidebar-footer-item:hover,
+.footer-item:hover {
+    background: inherit;
+    color: white;
+}
+
+.ty-side-sort-btn.active,
+.ty-side-sort-btn:hover,
+.selected-folder-menu-item a:after {
+    color: white;
+}
+
+#sidebar-files-menu {
+    border:solid 1px;
+    box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.79);
+    background-color: var(--bg-color);
+}
+
+.file-list-item {
+    border-bottom:none;
+}
+
+.file-list-item-summary {
+    opacity: 1;
+}
+
+.file-list-item.active:first-child {
+    border-top: none;
+}
+
+.file-node-background {
+    height: 32px;
+}
+
+.file-library-node.active>.file-node-content,
+.file-list-item.active {
+    color: white;
+    color: var(--active-file-text-color);
+}
+
+.file-library-node.active>.file-node-background{
+    background-color: rgb(34, 34, 34);
+    background-color: var(--active-file-bg-color);
+}
+.file-list-item.active {
+    background-color: rgb(34, 34, 34);
+    background-color: var(--active-file-bg-color);
+}
+
+#ty-tooltip {
+    background-color: black;
+    color: #eee;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: 0.3rem;
+    -webkit-appearance: none;
+}
+
+.md-mathjax-midline {
+    background-color: #57616b;
+    border-bottom: none;
+}
+
+footer.ty-footer {
+    border-color: #656565;
+}
+
+.ty-preferences .btn-default {
+    background: transparent;
+}
+.ty-preferences .btn-default:hover {
+    background: #57616b;
+}
+
+.ty-preferences select {
+    border: 1px solid #989698;
+    height: 21px;
+}
+
+.ty-preferences .nav-group-item.active,
+.export-item.active,
+.export-items-list-control,
+.export-detail {
+    background: var(--item-hover-bg-color);
+}
+
+.ty-preferences input[type="search"] {
+    border-color: #333;
+    background: #333;
+    line-height: 22px;
+    border-radius: 6px;
+    color: white;
+}
+
+.ty-preferences input[type="search"]:focus {
+    box-shadow: none;
+}
+
+[data-is-directory="true"] .file-node-content {
+    margin-bottom: 0;
+}
+
+.file-node-title {
+    line-height: 22px;
+}
+
+.html-for-mac .file-node-open-state, .html-for-mac .file-node-icon {
+    line-height: 26px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(230, 230, 230, 0.30);
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: rgba(230, 230, 230, 0.50);
+}
+
+#typora-sidebar:hover div.sidebar-content-content::-webkit-scrollbar-thumb:horizontal {
+    background: rgba(230, 230, 230, 0.30);
+}
+
+.nav-group-item:active {
+    background-color: #474d54 !important;
+}
+
+.md-search-hit {
+    background: rgba(199, 140, 60, 0.81);
+    color: #eee;
+}
+
+.md-search-hit * {
+    color: #eee;
+}
+
+#md-searchpanel input {
+    color: white;
+}
+
+.modal-backdrop.in {
+    opacity: 1;
+    backdrop-filter: blur(1px);
+}
+
+.clear-btn-icon {
+    top: 8px;
+}
+
+/* try fix https://github.com/typora/typora-issues/issues/5253 */
+.file-node-expanded>.file-node-children {
+    display: grid;
+  }
+
+.md-alert-text-note {
+    color: rgb(47, 129, 247);
+}
+.md-alert-text-important {
+    color: rgb(163, 113, 247);
+}
+.md-alert-text-warning {
+    color:  rgb(210, 153, 34);
+}</style>
+<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+<style type='text/css'  id="style-mac-print"> @media print { @page {margin: 0 0 0 0;} body.typora-export {padding-left: 0; padding-right: 0;} #write {padding:0;}}</style>
+
+<title>[모바일_최종본_전체] 한국 민간투자사업 분쟁해결 메커니즘의 패러다임 전환</title>
+</head>
+<body class='typora-export'><div class='typora-export-content'>
+<div id='write'  class=''><h1 id='한국-민간투자사업-분쟁해결-메커니즘의-패러다임-전환'><span>한국 민간투자사업 분쟁해결 메커니즘의 패러다임 전환</span></h1><p><span>															</span><a href='https://mediator.trinos.group'><span>김도경(변호사, 국제조정/중재인)</span></a></p><h3 id='국문-초록'><span>국문 초록</span></h3><p><span>한국의 민간투자사업(PPP)은 1994년 「사회기반시설에 대한 민간투자법」 제정 이후 30년간 누적 872개 사업·총 142조원 규모로 급성장하며 국가 인프라 확충에 기여했다. 그러나 실시협약의 공법상 계약과 행정행위의 이중적 법적 성격으로 인해 분쟁 발생이 불가피하며, 현행 해결 메커니즘은 심각한 구조적 딜레마에 직면해 있다. </span></p><p><span>첫째, 법원 소송은 전문성 부족, 판사 인사이동으로 인한 심리 장기화(평균 4~6년), 예측가능성 결여로 비효율적이다. 둘째, 외국 국제중재는 용인경전철 ICC 사례처럼 대리인 법률비용 99억원의 고비용 구조(외국 중재인 보수·번역·전문가 증인·문화 갭)를 보인다. 셋째, 민간투자사업분쟁조정위원회는 최근 3년간 출석회의 2회·예산 0원으로 사실상 기능 정지 상태이다. </span></p><p><span>본 연구는 용인경전철(ICC) vs 광주순환도로(KCAB) 사례를 정량·정성 비교(비용 20배·기간 4.5배 차이)하며 국내 중재의 우월성을 실증한다. </span></p><p><span>이론적으로는 불완전계약 이론(Hart)으로 장기계약의 재협상 불가피성을, 고/저맥락 문화 갭(Hall)·parol evidence rule로 국제중재 비용 폭증 원인을 규명한다. 정책적으로는 표준실시협약 제76조 전면 개정 및 다음과 같은 구조적 개선방안을 제안한다. </span></p><p><span>첫째, 전속적 대한상사중재원 중재 도입, 둘째, Arb-Med-Arb(중재-조정-중재) 구조로 화해중재판정 활용, 셋째, 고액사건 시간당 보수제 현실화, 넷째, 민간투자 전문 중재인 풀 육성(교육 프로그램·자격제). 이 패러다임 전환은 분쟁 해결 비용 절감·기간 단축을 통해 민자사업의 안정성 제고, 민간투자 유치 활성화, 궁극적으로 국민들의 안정적인 사회기반시설 이용을 통한 복리 증진에 기여할 것으로 예상한다.</span></p><p><span>키워드</span>
+<span>민간투자사업, 대한상사중재원, 표준실시협약, 용인경전철, ICC 국제중재,광주순환도로, 조정, 민간투자사업분쟁조정</span></p><h1 id='제1장-서론'><span>제1장 서론</span></h1><h2 id='11-연구-배경-한국-민간투자사업의-양적-성장과-질적-한계'><span>1.1 연구 배경: 한국 민간투자사업의 양적 성장과 질적 한계</span></h2><p><span>한국의 민간투자사업(Public-Private Partnership, 이하 &#39;PPP&#39;)은 1994년 「사회간접자본시설에 대한 민간투자법」 제정을 계기로 본격적인 제도화의 길을 걷기 시작했다.</span><sup class='md-footnote'><a href='#dfref-footnote-1' name='ref-footnote-1'>1</a></sup><span> 제정 이후 30년이 경과한 2024년 말 기준으로 한국의 민간투자사업은 누적 872개 사업에 총 141.8조원의 민간자본이 투입되는 규모로 성장했으며</span><sup class='md-footnote'><a href='#dfref-footnote-2' name='ref-footnote-2'>2</a></sup><span>, 이는 도로, 철도, 항만, 하수처리시설 등 국가 기반시설의 상당 부분을 민간자본이 담당하는 수준에 이르렀다. </span></p><p><span>이러한 양적 성장은 재정 제약 하에서 공공인프라를 확충하려는 정부의 정책적 필요와 민간의 자본 및 경영 효율성을 결합하려는 시도가 일정 부분 성과를 거두었다는 점을 시사한다. 그러나 이러한 외형적 성장의 이면에는 구조적 문제가 잠재되어 있다. 민간투자사업은 본질적으로 장기계약 관계를 특징으로 한다. 통상 30년에 이르는 계약 기간, BTO사업의 경우 수천억원에 달하는 대규모 투자 규모, 그리고 수요·금리·건설위험 등 다양한 위험요소를 정부와 민간이 분담해야 하는 복합 구조를 지닌다. </span></p><p><span>이러한 특성은 필연적으로 사업 추진 과정에서 다양한 형태의 분쟁을 야기하며, 특히 한국의 민간투자사업이 가진 독특한 법적 구조는 분쟁의 복잡성을 한층 가중시키는 요인으로 작용한다. 한국 민간투자사업 실시협약의 가장 큰 특징은 공법상 계약이면서 동시에 행정행위, 즉 사업시행자 지정이라는 이중적 법적 성격을 갖는다는 점이다. 이는 순수한 사법상 계약도 아니고 단순한 행정처분도 아닌 혼합적 성격을 띤다. 이러한 이중성은 분쟁 발생 시 그 해결 메커니즘의 선택과 적용에 있어 법적 복잡성을 야기하며, 결과적으로 분쟁 해결의 예측가능성을 저해하는 구조적 요인이 되고 있다(제2장 2.2절).</span></p><h2 id='12-문제의-제기'><span>1.2 문제의 제기</span></h2><h3 id='121-분쟁해결-메커니즘의-구조적-딜레마'><span>1.2.1 분쟁해결 메커니즘의 구조적 딜레마</span></h3><p><span>현재 한국의 민간투자사업 분쟁해결 체계는 심각한 한계에 직면해 있다. 이 문제는 크게 세 가지 측면에서 나타난다. 첫째, 국제중재의 고비용 구조 문제이다. 용인경전철 사건은 이러한 문제를 가장 극명하게 드러내는 사례이다. 총 법률비용만 최소 99억원을 초과하는 상황이 발생했다(제4장 4.1절). 둘째, 국내 법원 소송의 비효율성 문제이다(제3장 3.1절). 셋째, 민간투자사업분쟁조정위원회의 유명무실한 역할이다(제3장 3.3절 참조). </span></p><h3 id='122-표준실시협약-중재조항의-정책-후퇴-2010년-대-2020년'><span>1.2.2 표준실시협약 중재조항의 정책 후퇴: 2010년 대 2020년 </span></h3><p><span>본 연구가 특별히 주목하는 지점은 표준실시협약 중재조항의 정책적 변천 과정이다. 이 변천은 단순한 조문의 수정이 아니라, 한국 민간투자사업 분쟁해결 체계에 대한 정책 당국의 인식 변화를 반영하는 중요한 지표다. 2010년 표준실시협약은 분쟁 해결을 대한상사중재원 중재를 원칙으로 하여 당사자들이 합의할 수 있도록 하였으나, 2020년 개정된 표준실시협약은 제76조 본문에서 중재조항을 삭제하고, 별도로 당사자들이 합의하는 경우 선택할 수 있도록 했다(제6장).</span></p><h3 id='123-광주순환도로-사례가-제시하는-대안적-가능성'><span>1.2.3 광주순환도로 사례가 제시하는 대안적 가능성</span></h3><p><span>2020년 정책 후퇴가 더욱 안타까운 이유는 바로 그 직후에 대한상사중재원 중재의 성공적인 활용 사례가 존재했기 때문이다. 2021년 광주순환도로 분쟁은 대한상사중재원 중재를 통해 단 4개월 만에 신속하게 해결되었으며, 소요 비용도 수억원 수준으로 추정된다. 이는 용인경전철 ICC 국제중재의 18개월, 99억원 이상의 대리인 법률비용과 극명한 대조를 이룬다.  </span></p><p><span>여기서 특히 주목할 점은 광주순환도로 사건이 국내 당사자들 간의 분쟁이었음에도 불구하고, 당사자들의 합의에 의해 대한상사중재원의 국제중재규칙을 적용하기로 했다. 이는 당사자들이 분쟁의 신속하고 전문적인 해결을 위해 중재 절차의 유연성과 효율성을 적극적으로 활용하고자 했음을 보여준다. 비록 국제중재규칙을 적용했지만, 중재인은 한국인으로 구성되었고, 중재 언어도 한국어를 사용했다. 이러한 요소들이 결합되어 신속하고 효율적인 분쟁 해결이 가능했던 것이다. </span></p><p><span>광주순환도로 사례는 대한상사중재원 중재가 한국 민간투자사업 분쟁 해결의 실질적이고 효과적인 대안이 될 수 있다는 것을 증명했다. 그러나 2020년 표준실시협약은 이러한 가능성을 외면하고, 오히려 중재를 더욱 후퇴시키는 방향으로 개정되었다. 따라서 이는 정책 당국이 용인경전철 사건의 교훈을 오해한 결과로 해석된다. </span></p><p><span>문제의 본질은 중재 자체가 아니라, 외국 중재기관을 통한 국제중재의 고비용 구조와 법적으로 불안정한 선택적 중재합의 방식에 있었던 것이다.</span></p><h2 id='13-연구-목적과-범위'><span>1.3 연구 목적과 범위</span></h2><h3 id='131-연구의-목적'><span>1.3.1 연구의 목적</span></h3><p><span>본 연구는 한국 민간투자사업 분쟁해결 메커니즘의 구조적 문제를 분석하고, 민간투자사업 분쟁의 효과적인 해결을 위한 법정책적 방안을 제시하는 것을 목적으로 한다. 구체적으로 다음 세 가지 연구 목적을 설정하였다. </span></p><p><span>첫째, 2010년 표준실시협약의 선택적 중재합의가 대법원 판례와 충돌하는 법적 하자를 안고 있었음을 법리적으로 논증하고자 한다. 이는 단순히 과거 정책의 문제점을 지적하는 데 그치는 것이 아니라, 2020년 개정이 불가피했던 이유를 설명하는 동시에, 그 개정 방향이 잘못되었음을 밝히는 이론적 토대가 될 것이다. </span></p><p><span>둘째, 2020년 표준실시협약의 중재 삭제 및 소송 회귀 정책이 잘못된 교훈에 기반한 정책 오류임을 실증적으로 증명하고자 한다. 용인경전철과 광주순환도로의 극명한 대조는 문제의 본질이 중재 자체가 아니라 국제중재의 고비용 구조에 있었음을 명확히 보여준다. 두 사례의 비교·분석을 통해, 대한상사중재원 중재가 한국 민간투자사업 분쟁 해결의 효과적인 대안이 될 수 있음을 실증적으로 검증할 것이다. </span></p><p><span>셋째, 대한상사중재원 중재를 민간투자사업 분쟁해결의 표준 메커니즘으로 확립하기 위한 구체적이고 실행 가능한 정책 방안을 제시하고자 한다. 이는 표준실시협약의 전속적 중재합의로의 전환, 대한상사중재원 국내중재규칙의 고액사건 보수 체계 개선, 민간투자사업 전문 중재인 풀의 구성과 육성 등 다층적인 제도 개선 방안을 포함할 것이다. </span></p><h3 id='132-연구의-범위'><span>1.3.2 연구의 범위</span></h3><p><span>본 연구는 연구 목적의 효과적인 달성을 위해 다음과 같이 연구 범위를 설정하였다. 대상 분쟁의 범위는 실시협약상 계약적 측면의 분쟁으로 한정한다. 민간투자사업 실시협약은 공법상 계약이면서 동시에 행정행위인 사업시행자 지정의 성격을 갖는 이중적 구조를 가지고 있다. 이에 따라 발생하는 분쟁도 행정처분 관련 분쟁과 계약적 측면의 분쟁으로 구분될 수 있다. 행정처분 관련 분쟁은 감독명령, 공익처분, 사업시행자 지정 취소 등을 포함하며, 이는 행정법원의 전속 관할에 속한다. 반면 계약적 측면의 분쟁은 요금 조정, 사업비 정산, 위험 부담, 재정지원금 지급 등을 포함하며, 이는 중재의 대상이 될 수 있는 영역이다. </span></p><p><span>본 연구는 후자, 즉 계약적 측면의 분쟁만을 대상으로 하며, 이는 중재 가능성의 관점에서 필요한 범위 설정이다. 비교 사례의 범위는 용인경전철과 광주순환도로 두 사례로 한정한다. 이 두 사례는 각각 ICC 국제중재와 대한상사중재원 중재의 전형적 사례로서, 비용, 기간, 절차의 복잡성 등 모든 면에서 극명한 대조를 보인다. 특히 광주순환도로 사례는 국내 사건임에도 당사자 합의로 국제중재규칙을 적용한 특수한 경우로서, 중재 절차의 유연성과 당사자 자치의 중요성을 보여주는 중요한 사례이다. 이 두 사례의 심층적 비교·분석은 정책 제언의 실증적 근거를 제공할 것이다.</span></p><h2 id='14-논문의-구성'><span>1.4 논문의 구성</span></h2><p><span>본 논문은 총 8개 장으로 구성되며, 각 장의 내용은 다음과 같다. </span></p><p><span>제2장에서는 한국 민간투자사업의 법적 구조와 분쟁 발생의 근본 원인을 분석한다. 민간투자사업의 발전 과정과 현황을 개관하고, 실시협약이 가진 이중적 법적 성격을 상세히 검토한다. </span></p><p><span>제3장에서는 현행 분쟁해결 메커니즘의 한계와 비용 구조를 실증적으로 분석한다. 법원 소송의 구조적 문제, 국제중재의 고비용 구조, 그리고 민간투자사업분쟁조정위원회의 기능 부재 문제를 구체적인 데이터와 사례를 통해 검증한다. </span></p><p><span>제4장에서는 용인경전철과 광주순환도로 사례를 심층적으로 비교·분석한다. 두 사례의 극명한 대조를 통해 대한상사중재원 중재의 효율성과 가능성을 실증적으로 증명한다. </span></p><p><span>제5장에서는 민간투자사업 분쟁의 이론적 분석틀을 제시한다.  </span></p><p><span>제6장에서는 표준실시협약 중재조항의 역사적 변천을 비판적으로 분석한다. </span></p><p><span>제7장에서는 대한상사중재원 중재 활성화를 위한 구체적인 정책 제언을 제시한다. </span></p><p><span>제8장 결론에서는 연구 결과를 종합하고, 정책적 함의와 향후 과제를 제시한다. 한국형 PPP 분쟁해결 모델의 발전 가능성과 국제적 확산 가능성도 함께 검토한다.</span></p><h1 id='제2장-한국-민간투자사업의-법적-구조와-분쟁-발생의-근본-원인'><span>제2장 한국 민간투자사업의 법적 구조와 분쟁 발생의 근본 원인</span></h1><h2 id='21-민간투자사업의-발전-과정과-현황'><span>2.1 민간투자사업의 발전 과정과 현황</span></h2><h3 id='211-민간투자법의-제정과-변천'><span>2.1.1 민간투자법의 제정과 변천</span></h3><p><span>한국의 민간투자사업 제도는 1994년 「사회간접자본시설에 대한 민간투자법」 제정과 함께 법적 기반을 갖추게 되었다. 이 법의 제정 배경에는 1980년대 말부터 심화된 재정 제약과 급증하는 사회기반시설 수요 간의 간극을 메우려는 정책적 필요가 자리하고 있었다. 당시 한국 경제는 급속한 성장을 지속하고 있었으나, 정부의 재정 능력만으로는 도로, 철도, 항만 등 필수적인 사회기반시설을 적시에 공급하기 어려운 상황이었다.</span><sup class='md-footnote'><a href='#dfref-footnote-3' name='ref-footnote-3'>3</a></sup><span> </span></p><p><span>이러한 배경 속에서 민간자본의 창의성과 효율성을 공공 부문에 도입하려는 시도가 민간투자법 제정으로 구체화되었다. 민간투자법은 제정 이후 시대적 요구와 정책 환경 변화에 대응하여 수차례 개정을 거쳤다. 그 중에서도 2005년의 전면 개편은 한국 민간투자사업의 질적 전환을 가져온 중요한 계기였다.</span><sup class='md-footnote'><a href='#dfref-footnote-4' name='ref-footnote-4'>4</a></sup><span> </span></p><p><span>이 개정을 통해 법률의 명칭이 「사회간접자본시설에 대한 민간투자법」에서 「사회기반시설에 대한 민간투자법」으로 변경되었으며, 이는 단순한 명칭 변경을 넘어선 제도적 전환을 의미한다. 대상 시설의 범위가 전통적인 사회간접자본시설에서 학교, 군 시설, 공공청사 등으로 확대되었으며, 사업 방식도 체계적으로 정비되었다.2005년 개정을 통해 도입된 사업 방식의 체계화는 특히 주목할 만하다. </span></p><p><span>BTO(Build-Transfer-Operate) 방식은 민간이 시설을 건설한 후 소유권을 정부에 이전하고 일정 기간 운영권을 갖는 방식으로, 수익성이 있는 도로, 터널, 교량 등에 주로 적용된다. BTL(Build-Transfer-Lease) 방식은 민간이 건설한 시설을 정부가 임차하여 사용하고 임대료를 지급하는 방식으로, 학교, 하수처리장 등 수익성은 낮지만 공공성이 높은 시설에 적용된다. 이외에도 BOT(Build-Operate-Transfer), BOO(Build-Own-Operate) 등 다양한 방식이 체계화되어, 사업 특성에 따른 맞춤형 접근이 가능해졌다.</span></p><h3 id='212-민간투자사업의-현황과-규모'><span>2.1.2 민간투자사업의 현황과 규모</span></h3><p><span>2024년 말 기준 한국의 민간투자사업은 양적으로 상당한 성과를 달성했다. 누적 기준으로 872개 사업에 총 142조원의 민간자본이 투입되었으며, 이는 한국이 재정 제약 하에서도 필수적인 사회기반시설을 성공적으로 확충해왔음을 보여준다.</span><sup class='md-footnote'><a href='#dfref-footnote-5' name='ref-footnote-5'>5</a></sup><span> 사업 유형별로 살펴보면, BTO 방식이 전체 민간투자사업의 핵심을 차지하고 있다. BTO 사업은 민간이 건설비를 조달하고 투자하여 시설을 건설한 뒤, 그 소유권을 정부에 이전하고 20년에서 30년의 기간 동안 시설 관리운영권을 설정받아 이용자로부터 사용료를 징수하여 투자비를 회수하는 구조이다. 이러한 방식은 정부의 재정 부담을 최소화하면서도 필요한 인프라를 적시에 공급할 수 있다는 장점이 있다. 대표적인 BTO 사업으로는 인천국제공항고속도로, 서울외곽순환고속도로, 부산신항 등이 있으며, 이들 시설은 국가 경제 활동의 동맥 역할을 수행하고 있다. BTL 방식은 2005년 도입 이후 빠르게 확산되었다. 주로 학교, 군 시설, 하수처리장 등 직접적인 사용료 징수가 어렵거나 공공성이 강한 시설에 적용되는 이 방식은, 정부가 시설 이용에 대한 임대료를 지급함으로써 민간 투자를 유인한다. BTL 사업의 도입은 민간투자사업의 적용 범위를 크게 확대시켰으며, 특히 교육 및 환경 분야의 인프라 개선에 기여했다.</span></p><h3 id='213-민간투자사업의-특징-장기성-대규모성-복잡성'><span>2.1.3 민간투자사업의 특징: 장기성, 대규모성, 복잡성</span></h3><p><span>민간투자사업이 일반적인 정부 계약이나 민간 사업과 구별되는 고유한 특징은 크게 세 가지로 요약할 수 있다. </span></p><p><span>첫째, 장기계약이라는 특성이다. 민간투자사업의 실시협약 기간은 통상 20년에서 30년에 이르며, 일부 사업의 경우 50년까지 연장되기도 한다. 이러한 장기성은 민간 투자자가 대규모 초기 투자비용을 회수하기 위해 필요한 최소한의 기간이라는 점에서 불가피한 측면이 있다. 이러한 장기계약은 계약 체결 시점에 모든 미래 상황을 예측하고 규정하는 것이 불가능하다는 점에서 불완전계약의 전형적인 특징을 보인다. </span></p><p><span>둘째, 대규모 투자라는 특성이다. 민간투자사업은 수천억원에서 수조원에 이르는 막대한 자본 투자를 수반한다. 용인경전철의 총 사업비는 약 1조 1,000억원, 인천국제공항고속도로는 약 2조 5,000억원, 서울지하철 9호선은 약 2조원 규모였다. 이러한 대규모 투자는 프로젝트 파이낸싱 기법을 통해 조달되는 것이 일반적이며, 이 과정에서 다수의 금융기관과 투자자가 참여하게 된다. 대규모 투자는 사업의 실패 시 막대한 손실을 의미하며, 이는 위험 관리와 분담의 중요성을 더욱 부각시킨다. </span></p><p><span>셋째, 복잡한 위험배분 구조라는 특성이다. 민간투자사업은 수요, 건설, 운영, 금리, 환, 법령변경, 불가항력 등 다양한 위험 요소를 내포하고 있다. 이러한 위험을 주무관청과 사업시행자 간에 어떻게 배분할 것인지는 실시협약의 핵심 내용을 구성한다. 일반적으로 각 당사자가 가장 잘 관리할 수 있는 위험을 부담하는 것이 효율적이라는 원칙이 적용되지만, 실제로는 협상력과 정책 환경에 따라 위험배분이 결정되는 경우가 많다. 특히 수요위험은 초기에는 민간이 전적으로 부담했으나, 실제 수요가 예측치를 크게 하회하는 사례가 빈발하면서 최소운영수입보장(MRG) 제도가 도입되었고, 이후 다시 폐지되는 등 정책적 변화를 겪었다.</span></p><h2 id='22-실시협약의-이중적-법적-성격'><span>2.2 실시협약의 이중적 법적 성격</span></h2><h3 id='221-민간투자법상-실시협약의-법적-구조'><span>2.2.1 민간투자법상 실시협약의 법적 구조</span></h3><p><span>민간투자사업 실시협약의 법적 성격을 이해하는 것은 분쟁 해결 메커니즘을 논의하는 데 있어 핵심적인 전제가 된다. 민간투자법 제13조 제3항은 실시협약의 법적 구조에 대해 다음과 같이 규정하고 있다: &quot;주무관청은 제2항에 따라 지정된 협상대상자와 총사업비 및 사용기간 등 사업시행의 조건 등이 포함된 실시협약을 체결함으로써 사업시행자를 지정한다.” 이 조항의 문언을 분석하면, 실시협약은 단순한 계약이 아니라 사업시행자 지정이라는 행정행위와 불가분의 관계에 있음을 알 수 있다. </span></p><p><span>&quot;실시협약을 체결함으로써 사업시행자를 지정한다&quot;는 표현은 실시협약 체결이 수단이고 사업시행자 지정이 목적임을 나타내는 동시에, 양자가 하나의 행위로 일체화되어 있음을 보여준다. 즉, 일반적인 계약과 달리, 계약 체결 자체가 민간사업자에게 공법적 권한을 부여하는 행정행위가 된다는 의미로, 실시협약이 공법상 계약의 체결이라는 성격과 사업시행자 지정이라는 행정행위의 성격을 동시에 갖는다는 해석의 근거가 된다. 이는 순수한 사법상 계약과는 구별되는 특수한 법적 성격을 갖게 한다.</span></p><p><span>실시협약 해지도 마찬가지다. 사업시행자 지정 취소라는 행정처분과 실시협약 해지라는 계약상 행위는 둘이면서 동시에 하나인 독특한 성격을 가지고 있다.</span></p><h3 id='222-공법상-계약으로서의-성격'><span>2.2.2 공법상 계약으로서의 성격</span></h3><p><span>실시협약이 공법상 계약임은 대법원 판례를 통해 명확히 확인된다. 대법원 2019. 1. 31. 선고 2017두46455 판결은 민간투자사업 실시협약의 법적 성격에 대해 중요한 판시를 하였다. 이 판결에서 대법원은 &quot;민간투자사업 실시협약을 체결한 당사자가 공법상 당사자소송에 의하여 그 실시협약에 따른 재정지원금의 지급을 구하는 경우에, 수소법원은 단순히 주무관청이 재정지원금액을 산정한 절차 등에 위법이 있는지 여부를 심사하는 데 그쳐서는 아니 되고, 실시협약에 따른 적정한 재정지원금액이 얼마인지를 구체적으로 심리·판단하여야 한다&quot;고 판시했다. </span></p><p><span>대법원이 실시협약의 이행과 관련된 재정지원금 지급청구를 민사소송이 아닌 행정소송, 그 중에서도 공법상 당사자소송의 대상으로 본 것은, 민간투자법상 실시협약의 법적 성격을 공법상 계약으로 이해하는 전제에 서 있기 때문이다. 만약 실시협약이 순수한 사법상 계약이라면, 재정지원금 지급청구는 민사소송의 대상이 되어야 할 것이다. </span></p><p><span>공법상 계약으로서의 성격은 실시협약의 내용에서도 확인된다. 민간투자법에 따라 사업시행자는 다음과 같은 공법적 권한을 부여받는다. 일반 사인이 가질 수 없는 공법적 특권인 타인의 토지에 출입할 수 있는 권한(민간투자법 제18조), 토지 등을 수용 또는 사용할 수 있는 권한(민간투자법 제20조)등을 예로 들 수 있다. 수용권은 헌법상 재산권 보장의 예외로서 오직 공공필요에 의해서만 인정되는 것으로, 사업시행자가 이러한 권한을 갖는다는 것은 그가 단순한 사적 주체가 아님을 의미한다. 이러한 공법적 권한의 부여와 함께, 사업시행자는 공법적 의무도 부담한다. 민간투자법 제45조에 따른 감독명령에 복종해야 할 의무, 제47조에 따른 공익처분을 감수해야 할 의무 등이 그것이다. 이러한 권한과 의무의 체계는 실시협약이 단순한 사법상 계약이 아니라 공법적 법률관계를 창설하는 공법상 계약임을 명확히 보여준다.</span></p><h3 id='223-행정행위로서의-성격'><span>2.2.3 행정행위로서의 성격</span></h3><p><span>실시협약이 동시에 사업시행자 지정이라는 행정행위의 성격을 갖는다는 점도 중요하다. 민간투자법 제13조 제3항이 &quot;실시협약을 체결함으로써 사업시행자를 지정한다&quot;고 규정한 것은, 실시협약 체결 자체가 사업시행자 지정이라는 행정행위임을 의미한다. 실시협약 체결이 사업시행자 지정이라는 행정행위와 일체라는 점에서, 실시협약은 단순한 계약을 넘어 곧, 행정행위의 성격을 갖는다.</span><sup class='md-footnote'><a href='#dfref-footnote-6' name='ref-footnote-6'>6</a></sup><span> 이는 특정 사인에게 민간투자사업을 시행할 수 있는 법적 지위를 부여하는 행위로서, 앞서 언급한 각종 공법적 권한의 근거가 된다. 이러한 지정행위 없이는 민간사업자가 아무리 자본과 기술을 갖추고 있더라도 민간투자사업을 시행할 수 없다. </span></p><p><span>대법원은 이러한 사업시행자 지정의 행정행위성을 인정하면서도, 그것이 실시협약과 분리될 수 없는 일체적 행위임을 강조해왔다. 예를 들어, 사업시행자 지정 취소는 곧 실시협약의 해지를 의미하며, 반대로 실시협약의 해지는 사업시행자 지정의 취소 또는 철회를 수반한다. 이는 양자가 이론적으로는 구분되지만 실제로는 하나의 행위로 일체화되어 있음을 보여준다(물론 이에 대해서는 사업시행자 지정취소가 되더라도 실시협약은 해지되지 않는다는 견해도 있다</span><span>[^ 이상훈, “민간투자사업 실시협약 해지와 공익처분의 관계 - 별개설 vs. 일체설 -”, 성균관법학 제39권 제4호, 2018. 12. 144면 내지 153면 참조]</span><span>). </span></p><p><span>이러한 이중적 성격은 분쟁 해결에 있어 복잡한 문제를 야기한다. 행정행위와 관련된 분쟁은 행정법원의 관할에, 계약 관련된 분쟁은 중재의 대상에 속한다. 그런데 실시협약이 양자의 성격을 모두 갖는다면, 어떤 분쟁이 어느 관할에 속하는지를 결정하는 것이 쉽지 않게 된다.</span></p><h2 id='23-분쟁-발생의-구조적-원인'><span>2.3 분쟁 발생의 구조적 원인</span></h2><h3 id='231-불완전계약으로서의-실시협약'><span>2.3.1 불완전계약으로서의 실시협약</span></h3><p><span>민간투자사업 실시협약은 전형적인 불완전계약(incomplete contract)이다. 노벨경제학상 수상자인 올리버 하트(Oliver Hart)의 불완전계약 이론에 따르면, 장기계약에서 미래의 모든 상황을 예측하고 계약에 명시하는 것은 불가능하며, 이러한 불완전성은 필연적으로 재협상과 분쟁의 원인이 된다. </span></p><p><span>20년에서 30년에 이르는 실시협약 기간 동안 경제 환경, 기술 수준, 법제도, 사회적 수요 등 모든 것이 변화한다. 계약 체결 당시에는 예상하지 못했던 새로운 상황이 발생하고, 이에 대한 대응 방안이 계약에 명시되어 있지 않을 때 분쟁이 발생한다. 예를 들어, 용인경전철의 경우 계약 체결 당시 예측했던 수요와 실제 수요 간에 현저한 차이가 발생했고, 이는 최소운영수입보장(MRG) 조항의 해석과 적용을 둘러싼 분쟁으로 이어졌다. </span></p><p><span>불완전계약의 문제는 위험배분 구조의 불명확성으로 더욱 악화된다. 실시협약은 다양한 위험을 정부와 민간 사이에 배분하는데, 이러한 배분이 명확하지 않거나 예상치 못한 새로운 위험이 발생할 때 책임 소재를 둘러싼 분쟁이 발생한다. 특히 한국의 경우 IMF 외환위기, 글로벌 금융위기, COVID-19 팬데믹 등 대규모 경제적 충격이 주기적으로 발생했으며, 이러한 상황이 계약상 불가항력에 해당하는지, 누가 그로 인한 손실을 부담해야 하는지를 둘러싼 논란이 계속되어 왔다.</span></p><h3 id='232-정부-정책의-일관성-부족'><span>2.3.2 정부 정책의 일관성 부족</span></h3><p><span>민간투자사업 분쟁의 또 다른 구조적 원인은 정부 정책의 일관성 부족이다. 민간투자사업은 장기계약임에도 불구하고, 정권 교체나 정책 기조 변화에 따라 정부의 입장이 바뀌는 경우가 빈번하다. 대표적인 예가 최소운영수입보장(MRG) 제도이다. 이 제도는 초기에 민간투자를 유인하기 위해 도입되었으나, 과도한 재정 부담이 문제가 되자 2006년 신규 사업부터 폐지되었다. </span></p><p><span>그러나 이미 체결된 실시협약의 MRG 조항은 유지되었고, 이후 정부는 자발적 MRG 반납을 유도하는 정책을 추진했다. 이러한 정책 변화는 기존 사업자들에게 불확실성을 증가시켰고, 일부 사업에서는 MRG 조정을 둘러싼 분쟁으로 이어졌다. </span></p><p><span>통행료 정책도 일관성 부족의 예이다. 민간투자 도로의 통행료는 재정 도로보다 높은 것이 일반적인데, 이에 대한 시민들의 불만이 제기될 때마다 정부는 통행료 인하를 압박했다. 그러나 통행료는 민간사업자가 투자비를 회수하는 유일한 수단이므로, 이러한 압박은 실시협약 위반 논란과 함께 분쟁으로 이어지곤 했다.</span></p><h3 id='233-이해관계의-복잡성'><span>2.3.3 이해관계의 복잡성</span></h3><p><span>민간투자사업에는 다양한 이해관계자가 관여하며, 이들 간의 이해관계 충돌이 분쟁의 원인이 된다. 주요 이해관계자로는 주무관청, 사업시행자, 재무투자자, 건설사, 운영사, 대주단, 이용자(시민) 등이 있다. 주무관청은 공공성과 재정 건전성을 중시하는 반면, 사업시행자는 수익성과 사업성을 추구한다. 이러한 근본적인 목표의 차이는 실시협약 해석과 이행 과정에서 충돌을 야기한다. </span></p><p><span>예를 들어, 서비스 품질 기준을 둘러싸고 주무관청은 높은 수준을 요구하는 반면, 사업시행자는 비용 절감을 위해 최소 기준 충족에 만족하려 할 수 있다. 재무투자자와 건설사 간의 이해관계 충돌도 빈번하다. 재무투자자는 건설비를 최소화하여 수익률을 높이려 하는 반면, 건설사는 공사비를 최대화하려 한다. </span></p><p><span>이러한 충돌은 총사업비 조정, 설계 변경, 공사비 정산 등의 과정에서 분쟁으로 표출된다. 이용자인 시민들의 이해관계도 중요한 변수이다. 시민들은 낮은 통행료와 높은 서비스 품질을 동시에 요구하는데, 이는 경제적으로 양립하기 어려운 목표이다. 정치권은 종종 시민들의 요구에 호응하여 통행료 인하나 서비스 개선을 압박하고, 이는 실시협약의 경제적 균형을 깨뜨려 분쟁을 유발한다.</span></p><h3 id='234-전문성의-비대칭'><span>2.3.4 전문성의 비대칭</span></h3><p><span>민간투자사업 분쟁의 또 다른 구조적 원인은 당사자 간 전문성의 비대칭이다. 민간사업자는 대규모 법무법인, 회계법인, 기술자문사 등 전문가 집단의 지원을 받는 반면, 지방자치단체 등 주무관청은 상대적으로 전문성이 부족한 경우가 많다. 이러한 전문성의 비대칭은 실시협약 체결 단계에서부터 문제가 된다. 복잡한 재무모델과 위험배분 구조를 충분히 이해하지 못한 채 협약을 체결했다가, 이후 예상치 못한 재정 부담이 발생하여 분쟁이 발생하는 사례가 빈번하다. </span></p><p><span>용인경전철의 경우도 용인시가 사업의 재무구조와 위험을 충분히 이해하지 못한 채 과도한 MRG를 보장했다가, 막대한 재정 부담으로 이어진 대표적 사례이다. 협약 이행 과정에서도 전문성 격차는 계속된다. 요금 조정, 재구조화, 재정지원 등 복잡한 사안이 발생했을 때, 전문성이 부족한 주무관청은 적절히 대응하지 못하고, 이는 분쟁의 장기화와 복잡화로 이어진다. 특히 국제중재나 복잡한 소송이 제기되었을 때, 지방자치단체가 이에 적절히 대응할 전문 인력과 경험을 갖추지 못한 경우가 많다. </span></p><h1 id='제3장-현행-분쟁해결-메커니즘의-한계와-비용-구조'><span>제3장 현행 분쟁해결 메커니즘의 한계와 비용 구조</span></h1><h2 id='31-법원-소송의-구조적-문제'><span>3.1 법원 소송의 구조적 문제</span></h2><h3 id='311-전문성-부족과-심리의-장기화'><span>3.1.1 전문성 부족과 심리의 장기화</span></h3><p><span>한국의 법원 시스템은 민간투자사업 분쟁을 효과적으로 해결하기에는 구조적 한계를 갖고 있다. </span></p><p><span>가장 근본적인 문제는 전문성 부족이다. 민간투자사업 분쟁은 복잡한 재무모델, 프로젝트 파이낸싱 구조, 위험배분 메커니즘, 건설 및 운영 기술 등에 대한 깊은 이해를 요구한다. 그러나 일반 법관이 이러한 전문 지식을 충분히 갖추기는 현실적으로 어렵다. 예를 들어, 내부수익률(IRR) 조정, 순현재가치(NPV) 계산, 위험조정할인율 적용 등 재무적 쟁점이 분쟁의 핵심이 되는 경우가 많은데, 이러한 개념을 정확히 이해하고 판단하기 위해서는 상당한 재무 전문성이 필요하다. 법원은 감정인을 선임하여 이를 보완하려 하지만, 감정 절차 자체가 시간과 비용을 추가로 소요시키며, 당사자들이 감정 결과에 불복하여 재감정을 요구하는 경우도 빈번하다. </span></p><p><span>심리의 장기화는 또 다른 심각한 문제이다. 2024년 사법연감에 따르면 행정소송의 경우 평균적으로 1심에서 339.4일, 항소심 206.8일, 상고심에서 129.1일 소요되나, 민간투자사업 관련 분쟁의 경우 쟁점이 다양하고 복잡하므로 평균보다 더 오랜 시간이 소요되고, 상고심에서도 심리불속행으로 끝나는 대부분의 사건과 달리 법리적 쟁점들이 존재하여 본안 심리가 진행되는 경우가 많으므로 사실상 이보다 훨씬 더 오래 걸리는 것이 일반적이다.</span><sup class='md-footnote'><a href='#dfref-footnote-7' name='ref-footnote-7'>7</a></sup><span> </span></p><p><span>이러한 장기화는 여러 요인에 기인한다. 첫째, 사건의 복잡성으로 인해 변론 준비에 상당한 시간이 소요된다. 수만 페이지에 달하는 계약서, 재무자료, 기술문서 등을 검토하고 쟁점을 정리하는 데만 수개월이 걸린다. 둘째, 증인신문과 감정 절차가 길어진다. 다수의 전문가 증인이 출석해야 하고, 복잡한 기술적 사항에 대한 감정이 필요한 경우가 많다. 셋째, 판사 인사이동으로 재판부 변경이 빈번하다. 새로운 판사가 사건을 처음부터 파악해야 하므로 심리가 지연된다.</span></p><h2 id='312-심리-연속성의-구조적-단절과-재판의-질-저하'><span>3.1.2 심리 연속성의 구조적 단절과 재판의 질 저하</span></h2><h3 id='1-인사이동-주기와-사건-처리-기간의-불일치'><span>(1) 인사이동 주기와 사건 처리 기간의 불일치</span></h3><p><span>한국의 판사 인사제도는 민간투자사업 분쟁의 효율적 해결에 근본적인 구조적 장애를 형성한다. 현행 제도상 판사는 통상 2년 주기로 인사이동을 하는데, 이는 민간투자사업 분쟁의 심급당 평균 처리 기간과 거의 일치한다. 이러한 시간적 중첩은 복잡한 기술적·재정적 쟁점을 포함하는 민간투자사업 분쟁에서 치명적 결과를 초래한다. 증거조사가 조금이라도 필요한 경우, 한 심급에서 동일한 판사가 사건을 처음부터 종결까지 담당하는 것은 사실상 불가능해지기 때문이다.</span></p><h3 id='2-사건-재배당으로-인한-다층적-비효율'><span>(2) 사건 재배당으로 인한 다층적 비효율</span></h3><p><span>판사가 인사이동으로 교체되면 사건은 새로운 재판부에 재배당되며, 신임 판사는 방대한 기록을 처음부터 검토해야 한다. 이 과정에서 발생하는 문제는 단순한 시간 지연을 넘어 심리의 질적 저하로 이어진다.</span></p><p><strong><span>첫째, 심리의 일관성이 근본적으로 훼손된다.</span></strong><span> 전임 판사가 정리한 쟁점과 신임 판사의 이해가 상이할 수 있으며, 이는 당사자들로 하여금 동일한 쟁점을 반복적으로 설명하도록 강제한다. 특히 민간투자사업 분쟁에서 핵심이 되는 재정모델의 타당성, 수요추정 방법론, 위험배분 구조 등 고도의 전문성을 요구하는 쟁점들은 판사의 누적된 이해를 전제로 하는데, 재배당은 이러한 학습 곡선을 원점으로 되돌린다.</span></p><p><strong><span>둘째, 업무 과중에 따른 형식적 심리가 구조화된다.</span></strong><span> 판사들은 심리기일까지 접수된 기록을 충분히 검토할 시간적 여유가 절대적으로 부족하다. 결과적으로 재판장은 해당 사건이 어떤 성격의 증거조사를 필요로 하는지 &quot;겉핥기 식&quot;으로 파악하는 수준에서 심리를 진행할 수밖에 없다. 송무 실무계의 공공연한 관찰에 따르면, 주심 판사의 세밀한 기록 검토는 사건 결심 이후 판결 선고 몇 주 전에 이루어지는 것이 일반적이다. 이는 본래 심리 과정에서 이루어져야 할 쟁점 파악과 증거 평가가 사후적으로 진행됨을 의미한다.</span></p><p><strong><span>셋째, 인사이동 시기를 고려한 선별적 사건 처리가 불가피해진다.</span></strong><span> 새로 부임한 재판부는 증거조사 소요 기간을 계산하여, 자신들의 임기 내에 결심하고 선고할 수 있는 사건에만 집중적 주의를 기울인다. 복잡한 민간투자사업 분쟁은 이러한 선별 과정에서 필연적으로 후순위로 밀리게 되며, 이는 사건의 추가적 지연으로 귀결된다. 기록 검토가 불충분한 상태에서 결심이 이루어지는 경우, 변론 재개가 필요하거나, 심지어 당사자의 주장과 증거를 누락한 채 &quot;변론의 전취지&quot;만으로 판단하는 사례도 발생한다.</span></p><h3 id='3-경력법관제도와-이해상충-문제'><span>(3) 경력법관제도와 이해상충 문제</span></h3><p><span>2013년 경력법관제도 도입 이후 대형 로펌 출신 변호사의 법관 임용이 급증하면서 새로운 구조적 문제가 발생했다. 국회입법조사처 분석에 따르면 2021년에는 전체 법관 임용자 중 6대 대형로펌 출신이 30%를 차지한다.</span><sup class='md-footnote'><a href='#dfref-footnote-8' name='ref-footnote-8'>8</a></sup><span> 따라서 담당 재판부의 경력법관이 당사자 중 일방의 대리인인 로펌 출신인 경우 이해상충으로 사건이 재배당된다. 한 법원 사무관의 증언에 따르면 2년마다 인사이동 시 약 1/3에 해당하는 사건이 이러한 이유로 재배당된다고 한다. 이는 추가로 3개월 이상의 심리 공백을 발생시키며 기일을 공전시킨다. 민간투자사업 분쟁의 주요 당사자인 정부와 대규모 민간 컨소시엄이 대형 로펌을 선임하는 경향을 고려할 때, 이 문제는 현저한 심리의 지연을 가져올 수 있다.</span></p><h3 id='4-사법부-신뢰-저하와-인력-구조의-악화'><span>(4) 사법부 신뢰 저하와 인력 구조의 악화</span></h3><p><span>사법부의 구조적 문제는 최근 들어 더욱 심화되고 있다. 서울서부지방법원 난동 사태를 비롯한 각종 사법 비리로 인해 사법부는 국민의 신뢰를 크게 상실했다. 동시에 과중한 업무량에 비해 보수는 상대적으로 낮으며, 특히 동일 연차의 로펌 변호사와 비교할 때 그 격차가 현저하다. 2년마다 지방을 순환해야 하는 근무 조건 역시 판사직의 매력을 저하시키는 요인이다.</span></p><p><span>전통적으로 판사들의 헌신을 담보했던 전관예우는 현저히 약화되었다. 신세대 판사들이 부장판사까지 근무 후 개업하더라도 과거와 같은 수입을 기대하기 어려운 현실에서, 워라밸을 중시하는 젊은 세대의 가치관과 충돌이 발생한다. 이로 인해 재판 업무에 대한 헌신도가 저하되고, 복잡하고 장기간의 심리를 요하는 민간투자사업 분쟁에 대한 적극적 대응을 기대하기 어렵게 만든다.</span></p><p><span>이러한 구조적 요인들은 개별 판사의 역량이나 의지와 무관하게, 민간투자사업 분쟁의 효율적이고 실질적인 해결을 체계적으로 저해하는 제도적 장벽으로 작용하고 있다.</span></p><h3 id='313-판결의-예측가능성-부족'><span>3.1.3 판결의 예측가능성 부족</span></h3><p><span>법원 판결의 예측가능성 부족도 심각한 문제이다. 유사한 사안에 대해서도 법원마다, 재판부마다 상이한 판단을 내리는 경우가 있어, 당사자들이 소송 결과를 예측하기 어렵다. 이는 민간투자사업이라는 특수한 영역에 대한 일관된 판례가 충분히 축적되지 않았기 때문이기도 하다. </span></p><p><span>특히 실시협약의 해석을 둘러싼 판단이 일관되지 않는 경우가 많다. 실시협약을 일반적인 사법상 계약으로 보고 사적자치 원칙을 강조하는 판결이 있는가 하면, 공법상 계약의 특성을 강조하여 공익적 해석을 우선하는 판결도 있다. 이러한 불일치는 당사자들에게 혼란을 주고, 분쟁 해결을 더욱 어렵게 만든다. 예측가능성 부족은 소송 전략에도 영향을 미친다. 당사자들은 판결 결과를 예측할 수 없기 때문에 화해나 조정보다는 최종 판결까지 가려는 경향을 보이며, 이는 소송의 장기화와 비용 증가로 이어진다. 또한 1심 판결에 불복하여 상소하는 비율이 높아, 대부분의 사건이 대법원까지 가게 된다.</span></p><h3 id='314-집행의-어려움'><span>3.1.4 집행의 어려움</span></h3><p><span>법원 판결이 확정되더라도 그 집행이 쉽지 않은 경우가 많다. 특히 지방자치단체가 패소한 경우, 예산 제약이나 의회 동의 문제로 판결 내용을 즉시 이행하지 못하는 상황이 발생한다. 민간사업자가 패소한 경우에도, 사업 지속을 위해서는 판결 내용을 그대로 집행하기 어려운 경우가 있다. 예를 들어, 법원이 과도한 통행료를 인하하라고 판결했다 하더라도, 이로 인해 사업시행자가 파산하면 공공 서비스 제공이 중단될 위험이 있다. 따라서 판결 내용과 현실적 제약 사이에서 적절한 균형을 찾아야 하는데, 이 과정에서 추가적인 분쟁이 발생하기도 한다.</span></p><h2 id='32-국제중재의-고비용-구조'><span>3.2 국제중재의 고비용 구조</span></h2><h3 id='321-용인경전철-사례-icc-중재의-비용-분석'><span>3.2.1 용인경전철 사례: ICC 중재의 비용 분석</span></h3><p><span>용인경전철 ICC 국제중재는 한국 민간투자사업 분쟁에서 국제중재가 얼마나 비용이 많이 들 수 있는지를 극명하게 보여주는 사례이다. 용인경전철 주식회사를 대리한 김앤장 법무법인은 84억원의 소송비용을 인정받았다. 용인시를 대리한 율촌 법무법인의 비용은 착수금 15억원(성공보수 15억원)으로 알려져 있다.</span><sup class='md-footnote'><a href='#dfref-footnote-9' name='ref-footnote-9'>9</a></sup><span> 양측의 대리인 법률비용만 합쳐도 99억원을 초과한다. </span></p><p><span>이러한 고비용은 여러 요인이 복합적으로 작용한 결과이다. </span></p><p><span>첫째, 국제중재인의 보수가 매우 높다. 외국 중재기관의 국제중재에서는 통상 시간당 수백 달러에서 천 달러 이상의 보수를 받는 국제적 명성의 중재인들이 선임된다. 3인의 중재인이 18개월 간 사건을 심리하는 동안 발생하는 보수만도 상당하다.</span><sup class='md-footnote'><a href='#dfref-footnote-10' name='ref-footnote-10'>10</a></sup><span> </span></p><p><span>둘째, 복잡한 국제중재 사건에서는 한국 변호사 뿐만 아니라 구술 변론을 진행할 외국변호사를 포함하여 열명 이상의 변호사가 투입되는 경우가 흔하며, 이들이 18개월간 일한 대가는 상당할 수밖에 없다. </span></p><p><span>셋째, 전문가 증인 비용이 크다. 국제중재에서는 각 쟁점에 대해 전문가 증인을 세우는 것이 일반적인데, 이들의 보수도 상당하다. 특히 한국법에 대한 법률 의견을 제시하기 위해 한국의 저명한 법학교수, 전직 대법관들이 전문가 증인으로 출석하는데, 이들의 의견서 작성과 증언에도 막대한 비용이 소요된다.</span></p><h3 id='322-언어-장벽과-문서-번역의-비용'><span>3.2.2 언어 장벽과 문서 번역의 비용</span></h3><p><span>국제중재에서 간과할 수 없는 비용 요소는 언어 장벽으로 인한 추가 비용이다. 용인경전철 ICC 중재는 영어로 진행되었는데, 이는 다음과 같은 추가 비용을 발생시켰다. </span></p><p><span>첫째, 모든 문서의 번역 비용이다. 실시협약, 관련 계약서, 내부 문서, 이메일 등 수만 페이지에 달하는 한국어 문서를 영어로 번역해야 했다. 전문 법률 번역은 일반 번역보다 훨씬 비싸며, 정확성을 위해 여러 차례 검토 과정을 거쳐야 한다. 페이지당 수만원에서 수십만원의 번역 비용을 고려하면, 전체 번역 비용만도 상당했을 것으로 추정된다. </span></p><p><span>둘째, 심리 과정에서의 통역 비용이다. 한국인 증인들의 증언을 영어로 통역해야 하고, 이를 위해 법률 전문 통역사가 필요하다. 며칠간 진행되는 심리에서 동시통역사를 고용하는 비용 역시 무시할 수 없다. </span></p><p><span>셋째, 언어 차이로 인한 의사소통의 비효율성이다. 한국 측 당사자와 대리인이 영어로 완벽하게 의사소통하기 어려운 경우, 추가적인 설명과 확인 과정이 필요하고, 이는 시간과 비용의 증가로 이어진다. 미묘한 법적 개념이나 문화적 맥락을 영어로 정확히 전달하는 것도 쉽지 않아, 오해의 소지를 줄이기 위해 더 많은 문서와 설명이 필요했다.</span></p><h3 id='323-문화적-차이와-한국법-이해의-어려움'><span>3.2.3 문화적 차이와 한국법 이해의 어려움</span></h3><p><span>국제중재의 또 다른 고비용 요인은 외국인 중재인들이 한국법과 한국의 비즈니스 문화를 이해하는 데 어려움을 겪는다는 점이다. 이는 Edward T. Hall이 제시한 고맥락 문화와 저맥락 문화의 차이로 설명할 수 있다.</span><sup class='md-footnote'><a href='#dfref-footnote-11' name='ref-footnote-11'>11</a></sup><span> 한국은 전형적인 고맥락 문화로서, 많은 것이 명시적으로 표현되지 않고 맥락과 관계 속에서 이해된다. 반면 영미법계는 저맥락 문화로서, 모든 것을 명시적으로 표현하고 문서화하는 것을 중시한다. 이러한 문화적 차이는 국제중재에서 다음과 같은 문제를 야기한다. </span></p><p><span>첫째, 한국 민간투자법의 독특한 구조를 설명하는 데 많은 노력이 필요하다. 공법과 사법이 혼재된 실시협약의 이중적 성격, 명확하지 않은 실시협약의 한국어 표현들과 모호한 개념어들은 영미법계 법률가들에게 낯설다. 이를 설명하기 위해 한국 법학교수들, 전직 대법관 등을 전문가 증인으로 세워 의견서를 제출하고 증언하게 하는데, 이는 상당한 비용을 수반한다. </span></p><p><span>둘째, 판정의 예측가능성이 떨어진다. ‘상황문맥’과 ‘한국법문화’를 모르는 저맥락 문화의 외국 중재인들은 무의식적으로 한국법을 자신들의 법체계 관점에서 해석할 수 있기 때문에, 한국 법원이나 한국인 중재인과는 전혀 다른 결론에 도달할 수 있다. 이는 당사자들에게 불확실성을 증가시키고, 더 많은 주장과 증거를 제출하게 만들어 비용 증가로 이어진다. </span></p><p><span>아무리 전문적인 훈련을 받은 중재인이라도 자신이 살아오면서 쌓아온 고유한 경험과 지식에 의해 갖게 되는 편견과 중재에 임하면서 구체적 해당 사건에 대해 갖게 되는 예단적 편견으로부터 자유롭지 못하다. 그리고 특정한 편견이 발생하면, 편향 확증(confirmation bias)에 의하여 이후에 제출되는 증거를 채택, 해석함에 있어서 자신의 예단에 부합하는 증거를 채택하고, 상반된 증거는 배척하려는 경향이 생긴다.</span><sup class='md-footnote'><a href='#dfref-footnote-12' name='ref-footnote-12'>12</a></sup><span> 결국 외국 중재인이 영미법적 선입견을 배제하더라도 추론 오류가 발생할 수 있다.</span></p><h2 id='33-민간투자사업분쟁조정위원회의-기능-부재'><span>3.3 민간투자사업분쟁조정위원회의 기능 부재</span></h2><h3 id='331-설치-목적과-현실의-괴리'><span>3.3.1 설치 목적과 현실의 괴리</span></h3><p><span>민간투자사업분쟁조정위원회는 2011년 민간투자법 개정을 통해 설치되었다(민간투자법 제44조의3(민간투자사업분쟁조정위원회)). 민간투자사업과 관련된 분쟁을 신속하고 전문적으로 해결하여, 장기간의 소송으로 인한 사회적 비용을 줄이고 사업의 안정성을 제고하는 것이 취지였던 것으로 이해된다. 법 제44조의2는 위원회의 구성과 운영에 대해 상세히 규정하고 있으며, 위원장을 포함한 9명의 위원으로 구성되도록 했다. </span></p><p><span>그러나 설치 이후 14년이 지난 현재, 이 위원회는 사실상 기능을 상실한 상태이다. 기획재정부 자료에 따르면, 2022년부터 2023년까지 단 2회의 출석회의만 개최되었고(소위원회, 본회의 각 1회), 3년간 집행된 예산도 없다.</span><sup class='md-footnote'><a href='#dfref-footnote-13' name='ref-footnote-13'>13</a></sup><span> 이러한 기능 부재의 원인은 여러 가지였던 것으로 추정되고 아래와 같이 분류해 볼 수 있다. </span></p><h3 id='332-조정-절차-존재에-대한-인식-부재'><span>3.3.2 조정 절차 존재에 대한 인식 부재</span></h3><p><span>먼저 민간투자사업분쟁조정위원회의 조정 절차 자체에 여러 문제를 안고 있다. 우선 조정 제도의 존재에 대한 인식이 부족하다. 사업시행자는 주무관청의 조정신청에 대하여 조정을 거부할 수 있지만, 국가 또는 지방자치단체는 조정을 거부할 수 없다(민간투자법 제44조의 5 제3항). 따라서 사업시행자로서는 소송이나 중재 전에 우호적인 분쟁해결수단으로 충분히 고려해 볼 수 있는 선택지임에도 그 존재를 알지 못하고 있는 경우가 많다. </span></p><p><span>다음으로 조정위원의 전문성도 의문시된다. 민간투자사업 분쟁은 법률, 재무, 기술 등 다양한 분야의 전문 지식을 요구하는데, 9명의 위원이 모든 분야를 커버하기는 어렵다. 특히 비상근 위원들이 충분한 시간을 투입하여 사건을 검토하기 어려운 구조이다. </span></p><p><span>조정의 투명성과 예측가능성도 부족하다. 조정 과정이 비공개로 진행되고 조정 결과도 공개되지 않아, 유사한 분쟁에 대한 선례로서의 가치가 없다. 이는 당사자들이 조정 결과를 예측하기 어렵게 만들고, 조정에 대한 신뢰를 떨어뜨린다.</span></p><h3 id='333-법적-지위의-모호성'><span>3.3.3 법적 지위의 모호성</span></h3><p><span>민간투자사업분쟁조정위원회의 법적 지위도 모호하다. 이 위원회는 행정형 ADR(Alternative Dispute Resolution) 기구로 분류되지만, 그 결정에 구속력이 없어 진정한 의미의 분쟁해결기구로 보기 어렵다. 다른 행정형 ADR 기구와 비교해도 그 지위가 약하다. </span></p><p><span>예를 들어, 소비자분쟁조정위원회, 국가계약분쟁조정위원회, 한국저작권위원회, 환경분쟁조정위원회, 개인정보분쟁조정위원회, 공공데이터제공분쟁조정위원회, 공동투택관리분쟁 조정위원회, 국가인권위원회 조정위원회, 공정거래분쟁조정협의회, 금융분쟁조정위원회, 산업재산권분쟁조정위원회, 산업기술분쟁조정위원회, 의료분쟁조정위원회, 중소기업기술분쟁조정위원회, 언론중재위원회의 조정은 재판상 화해의 효력이 인정된다.</span><sup class='md-footnote'><a href='#dfref-footnote-14' name='ref-footnote-14'>14</a></sup><span> </span></p><p><span>반면 민간투자사업분쟁조정위원회는 조정이 성립하더라도 당사자들 간의 민법상 화해계약이 성립할 뿐 재판상 화해의 효력이 없다(민간투자법 제44조의 10 제4항). 이러한 법적 지위의 모호성은 위원회의 정체성 혼란으로 이어진다. 준사법기구처럼 운영하려 하지만 실제로는 그러한 권한이 없고, 순수한 조정기구로서는 전문성과 상근성이 부족하다. 이러한 어중간한 위치는 위원회가 제 기능을 하지 못하는 근본 원인이 되고 있다.</span></p><h3 id='334-공무원-책임-구조와-조정-회피'><span>3.3.4 공무원 책임 구조와 조정 회피</span></h3><p><span>위원회 활용을 저해하는 더욱 심각한 요인은 공공부문 당사자의 조정 회피 성향이다. 공무원들은 조정에 응함으로써 발생할 수 있는 </span><strong><span>개인적 책임 추궁을 우려</span></strong><span>하여 조정보다 제3자의 판단인 소송이나 중재를 선호한다. 이러한 회피 성향은 단순한 보신주의가 아니라, 실제 선례에 기반한 합리적 위험 회피로 볼 수 있다. </span></p><p><span>대표적 사례가 </span><strong><span>2005년 KBS 정연주 사태</span></strong><span>이다. 당시 KBS 사장 정연주는 조세소송에서 법원의 강제조정에 응했다는 이유로 해임되었고, 배임죄로 기소되었다. 비록 관련 소송에서 한국방송공사 사장이 최종 승소했으나, 이 사건은 공공기관 책임자가 조정에 응할 경우 감사원 감사, 검찰 수사, 정치적 공격의 대상이 될 수 있다는 강력한 경고로 작용했다.</span><sup class='md-footnote'><a href='#dfref-footnote-15' name='ref-footnote-15'>15</a></sup><span> </span></p><p><span>공무원과 공공기관 임직원들에게 조정은 &quot;합리적 타협&quot;이 아니라 &quot;책임 소재를 자초하는 행위&quot;로 인식되는 구조가 형성된 것이다. 제3자인 법원이나 중재판정부의 결정을 따르는 것은 개인 책임에서 벗어날 수 있지만, 조정에서 양보하는 것은 직접적인 책임 추궁 대상이 된다. 이러한 내용은 심리학자이자 행동경제학자인 대니얼 카너먼(Daniel Kahneman)의 손실회피(loss aversion) 이론이 뒷받침한다. 사람들은 이익을 얻기 위해서 행동하기보다 손실을 피하기 위해 행동한다는 이론으로 손실회피가 이익획득보다 2배는 더 심리적으로 강하게 작용하기 때문이라 한다.</span><sup class='md-footnote'><a href='#dfref-footnote-16' name='ref-footnote-16'>16</a></sup></p><p><span>더욱이 조정의 </span><strong><span>법적·제도적 기반 자체가 미비</span></strong><span>하다. ‘민간투자사업분쟁조정위원회 운영규정’만으로는 조정 기준 및 원칙이 불명확하며, 조정인의 자격 요건이 대부분 소극적으로만 규정되어 있다. 현행 제도는 조정인의 결격사유, 회피·기피·제척사유만을 규정할 뿐, 민간투자법 제44조의 4 제2항의 요건을 제외하고 조정인에게 요구되는 적극적 요건—조정 전문 교육, 관련 분야 경험, 윤리적 기준 등—이 존재하지 않는다.</span><sup class='md-footnote'><a href='#dfref-footnote-17' name='ref-footnote-17'>17</a></sup><span> </span></p><p><span>위원회 구성 역시 </span><strong><span>정부위원, 사업시행자위원, 공익위원 각 3인</span></strong><span>으로 기계적으로 분산되어 있어, 당사자 어느 쪽도 중립성과 전문성에 대한 신뢰를 형성하기 어렵다. 특히 정부위원은 주무관청 편향, 사업시행자 위원은 사업자 편향이 당연시되는 구조에서, 중립적 판단을 기대할 수 있는 것은 공익위원뿐인데, 이들의 선정과 운영에 대한 투명성이 결여되어 있다.</span></p><h3 id='335-투명성-결여와-조정전문성-부재'><span>3.3.5 투명성 결여와 조정전문성 부재</span></h3><p><span>위원회의 운영 측면에서 가장 심각한 문제는 </span><strong><span>위원 구성의 불투명성</span></strong><span>이다. 누가 위원회 위원인지조차 공식적으로 명확히 공개되지 않는다. </span></p><p><span>현재 확인 가능한 공식 위원 정보는 당연직으로 기재부 재정관리관, 국토부 건설정책국장, 환경부 녹색전환정책관, 위촉직으로 교육인 1명, 전문직업인(변호, 회계) 3명, 기업인 1명, 유관단체 1명이 전부다. </span><sup class='md-footnote'><a href='#dfref-footnote-18' name='ref-footnote-18'>18</a></sup><span> 일부 법무법인의 홈페이지에서 해당 변호사가 스스로 위원임을 밝히는 소수 사례가 있으나, 나머지 위원들의 신원은 확인되지 않는다. 이러한 불투명성은 위원회의 정당성을 근본적으로 훼손한다. 당사자들은 정부위원이 어차피 주무관청 입장을 대변하고, 사업시행자 위원이 사업자 이익을 옹호할 것이라고 전제한다. </span></p><p><span>따라서 실질적 판단의 중추가 되어야 할 </span><strong><span>공익위원의 전문성과 중립성이 결정적</span></strong><span>인데, 공익위원의 선정 기준, 명단, 교육 프로그램, 윤리 기준 등 어떠한 정보도 공개되어 있지 않다. 더 나아가 이러한 기준들이 실제로 존재하는지조차 의문이다. 결과적으로 당사자들은 위원회가 누구에 의해, 어떤 기준으로, 어떤 절차를 통해 판단을 내리는지 알 수 없는 상황에서 분쟁을 맡기기를 거부한다. 조정은 관련 산업에 대한 이해만 가지고 부족하다.</span><sup class='md-footnote'><a href='#dfref-footnote-19' name='ref-footnote-19'>19</a></sup><span> 조정인으로서의 전문적인 교육과 역량이 필요한데 이에 대한 요건은 전무하다.</span><sup class='md-footnote'><a href='#dfref-footnote-20' name='ref-footnote-20'>20</a></sup><span> </span></p><h1 id='제4장-패러다임적-사례-비교-용인경전철-대-광주순환도로'><span>제4장 패러다임적 사례 비교: 용인경전철 대 광주순환도로</span></h1><h2 id='41-용인경전철-분쟁-icc-국제중재의-고비용-장기화-사례^21'><span>4.1 용인경전철 분쟁: ICC 국제중재의 고비용 장기화 사례</span><sup class='md-footnote'><a href='#dfref-footnote-21' name='ref-footnote-21'>21</a></sup></h2><h3 id='411-사업-개요와-분쟁의-발생'><span>4.1.1 사업 개요와 분쟁의 발생</span></h3><p><span>용인경전철 사업은 경기도 용인시 기흥구에서 처인구까지 18.5km를 연결하는 경전철 사업으로, 2004년 실시협약이 체결되었다. 총사업비 약 1조 1,000억원 규모의 대형 BTO 사업이었으며, 용인경전철 주식회사가 사업시행자로 선정되었다. </span></p><p><span>실시협약상 운영 기간은 30년(2004-2034)이었고, 용인시는 최소운영수입보장(MRG)을 통해 예상 수입의 90%를 보장하기로 약정했다. 문제는 사업 추진 과정에서부터 시작되었다. 2005년 건설이 시작되었으나 각종 민원과 설계 변경으로 공사가 지연되었고, 당초 2009년 개통 예정이었던 것이 2013년으로 연기되었다. </span></p><p><span>더 심각한 문제는 수요 예측의 실패였다. 실시협약 체결 당시 일 평균 16만명이 이용할 것으로 예측했으나, 실제 개통 후 이용객은 3만명 수준에 불과했다. 이는 용인시에 막대한 MRG 지급 의무를 발생시켰다. 2009년 용인시는 실시협약 해지를 통보했다. 용인시는 사업시행자가 자본금을 후순위채권으로 전환한 것이 실시협약 위반이라고 주장했고, 과도한 MRG 약정이 공서양속에 반한다는 논리도 제기했다. 반면 사업시행자는 실시협약의 유효성을 주장하며 해지 통보의 부당성을 제기했다.</span></p><h3 id='412-협약-해지와-국제중재-신청-준공-반려-분쟁의-격화'><span>4.1.2 협약 해지와 국제중재 신청: 준공 반려 분쟁의 격화</span></h3><p><span>2010년 6월 공사가 완료된 후, 용인시는 소음대책, 탑승 시스템 미비, 교각 균열, 승강장 비가림 시설 하자 등 40여 건의 하자를 이유로 2010년 7월, 11월, 12월 총 3회에 걸쳐 준공보고서를 반려하였다. 당시 김학규 시장은 &quot;무인시스템으로 운영되기에 완벽하게 시공해 안전운행하는 것이 가장 중요하다&quot;며 부실시공을 근거로 준공 거부 입장을 견지했다. </span></p><p><span>이에 대해 </span><strong><span>용인경전철㈜(사업시행자)는 2011년 1월 실시협약을 일방적으로 해지</span></strong><span>하고 해지시 지급금을 청구하였다. 사업시행자 측은 &quot;시설물 공사를 완료했음에도 용인시가 최소운임수입보장금(MRG) 지급을 회피하려는 의도로 근거 없이 준공 및 개통 절차를 부당하게 지연하고 있다&quot;고 주장하며, 준공 거부 사유가 시시각각 변경되고 있다고 반박하였다. </span></p><p><span>2011년 2월 18일, 용인경전철㈜는 국제상업회의소(ICC) 산하 국제중재법원에 </span><strong><span>7,600억원 규모의 중재를 신청</span></strong><span>하였다. 이는 한국 지방자치단체가 민간 사업시행자로부터 국제중재를 당한 최초의 사례로 기록되었다. 2004년 7월 실시협약 체결 당시 캐나다 봄바디어사의 해외 자본 400~500억원이 포함되어 있었고, 해외 투자자 보호를 위해 국제중재 조항이 명문화되어 있었기 때문에 ICC 중재가 가능했다.</span></p><h3 id='413-icc-중재판정과-법률비용'><span>4.1.3 ICC 중재판정과 법률비용</span></h3><p><span>18개월간의 심리를 거쳐 ICC 중재판정부는 용인시에 결정적으로 불리한 판정을 내렸다. 중재판정부는 </span><strong><span>용인경전철㈜의 실시협약 해지가 적법</span></strong><span>하며, 용인시의 준공 반려 사유가 협약 해지를 정당화할 만큼 중대한 계약 위반에 해당하지 않는다고 판단하였다. 이는 용인시가 준공을 거부할 실질적 권한이 없었음을 의미하는 것으로, 용인시의 행정 판단이 국제중재판정부에 의해 부정된 것이다. </span><strong><span>2011년 9월 26일 1차 판정</span></strong><span>에서 중재판정부는 용인시에게 실제 투자된 공사비 명목으로 </span><strong><span>5,159억원</span></strong><span>을 용인경전철㈜에 지급하라고 판정하였다. 이어 </span><strong><span>2012년 6월 11일 2차 판정</span></strong><span>에서는 경전철 운행 불가로 인해 발생한 기회비용 및 금융비용 명목으로 </span><strong><span>2,627억원</span></strong><span>을 추가 지급하도록 명령하였다. 두 판정을 합산한 원금 총액은 </span><strong><span>7,786억원</span></strong><span>에 달했으며, 사업 해지 시점(2010년 1월)부터 적용되는 이율 4.31%를 포함하면 약 8,500억원에 이르는 천문학적 금액이었다. 더욱 충격적인 것은 소송비용 판정이었다. 국제중재의 비용 구조상 패소자가 승소자의 대리인 법률비용까지 부담하는 원칙에 따라, 중재판정부는 용인경전철㈜의 법무 대리인인 김앤장 법무법인의 비용 청구액 102억원 중 </span><strong><span>84억원</span></strong><span>을 용인시가 부담하도록 결정하였다. 이는 약 4개월간의 심의를 거친 결과였다. 여기에 용인시 자체의 법무 대리인인 율촌 법무법인에 지급한 수임료 </span><strong><span>15억원</span></strong><span>(착수금 15억원, 성공보수 15억원 제외)을 포함하면, 용인시는 판정 금액과 별도로 </span><strong><span>최소 99억원 이상의 추가 비용</span></strong><span>을 부담하게 되었다.</span></p><h2 id='42-광주순환도로-분쟁-대한상사중재원-중재의-효율성'><span>4.2 광주순환도로 분쟁: 대한상사중재원 중재의 효율성</span></h2><h3 id='421-사업-개요와-분쟁의-배경'><span>4.2.1 사업 개요와 분쟁의 배경</span></h3><p><span>광주 제2순환도로 1구간 사업은 광주광역시가 1996년 맥쿼리 계열 광주순환도로투자(주)와 실시협약을 체결한 민간투자사업으로, 2001년부터 2028년까지 28년간 관리운영권이 부여되었다. 이 사업은 MRG 조항을 포함하고 있었으나, 교통량 미달로 광주시의 재정 부담이 급증하자 사업시행자의 자금재조달 이익 공유를 둘러싼 장기 분쟁이 발생했다. 2011년 광주시의 감독명령과 이에 대한 행정소송을 거쳐, 2016년 12월 16일 양 당사자는 변경실시협약을 체결했으나, 자금제공금 산정 방식의 해석을 둘러싸고 새로운 분쟁이 발생했다. </span></p><p><span>사업시행법인은 2021년 3월 및 6월 약 42억원의 자금제공금 지급을 신청했으나 광주시가 거절하자, 2021년 8월 13일 변경실시협약에 명시된 분쟁해결 절차에 따라 대한상사중재원(KCAB)의 국제중재규칙에 따른 중재를 신청하였다.</span><sup class='md-footnote'><a href='#dfref-footnote-22' name='ref-footnote-22'>22</a></sup></p><p><span>KCAB는 중재 신청 후 4개월 만인 2021년 12월 16일 사업시행법인의 청구를 전액 인용하는 중재판정을 내렸다. 비용도 수억원 수준으로 추정되어 용인경전철 ICC 중재의 99억원 이상과 극명한 대조를 이룬다. 이러한 효율성의 핵심 요인은 한국법에 정통한 한국인 중재인, 한국어 사용, 고맥락 문화의 공유에 있다.</span><sup class='md-footnote'><a href='#dfref-footnote-23' name='ref-footnote-23'>23</a></sup></p><h3 id='422-대한상사중재원-중재의-진행'><span>4.2.2 대한상사중재원 중재의 진행</span></h3><p><span>중재인단 구성부터 효율적이었다. 3인의 중재인 모두 한국인으로 구성되었는데, 의장중재인과 양 당사자가 선정한 중재인들 모두 전문성을 갖춘 인사들이었다. 중재인들이 모두 한국어를 모국어로 하고 한국법과 실무에 정통했기 때문에, 별도의 설명이나 교육이 필요하지 않았다. 중재언어는 한국어이니 모든 문서를 번역할 필요가 없었고, 증인들도 통역 없이 직접 증언할 수 있었다. 이는 의사소통의 정확성을 높이고 시간을 크게 단축시켰다. </span></p><p><span>중재 절차도 신속하게 진행되었다. 2021년 8월 13일 중재 신청 후 약 4개월 만인 12월 16일 중재판정이 선고되었다. 한국인 중재인들이 민간투자사업의 구조와 쟁점을 잘 이해하고 있었기 때문에, 기본적인 설명에 시간을 낭비할 필요가 없었다. 전문가 증인의 활용도 필요 없었다. 한국법에 대한 법률 의견은 중재인들이 직접 판단할 수 있었고, 재무적 쟁점도 제출된 자료만으로 충분히 이해할 수 있었다. 이는 비용을 크게 절감시켰을 뿐 아니라, 절차를 단순화시켜 신속한 진행을 가능하게 했다.</span></p><h3 id='423-신속한-판정과-이행'><span>4.2.3 신속한 판정과 이행</span></h3><p><span>중재 신청 후 불과 4개월 만에 최종 판정이 내려졌다. 중재판정부는 양 당사자의 주장을 균형 있게 검토하였고, 신속한 심리 절차를 거쳐 주무관청이 사업시행법인의 청구를 받아들이는 중재판정을 선고했다. 대한상사중재원의 관리요금과 중재인 보수, 양측의 대리인 법률비용을 모두 합쳐도 십억원을 넘지 않았을 것으로 보인다. 이는 용인경전철 ICC 중재의 99억원과 비교하면 1/10에 불과한 금액이다. 무엇보다 중요한 것은 판정이 신속하게 이행되었다는 점이다. 법원 소송으로 갔다면 수년이 걸렸을 분쟁이 4개월 만에 완전히 해결된 것이다.</span></p><h3 id='424-광주순환도로-사건-금액을-기준으로-한-icc와-대한상사중재원-국제중재-비용-분석'><span>4.2.4 광주순환도로 사건 금액을 기준으로 한 ICC와 대한상사중재원 국제중재 비용 분석</span></h3><p><span>광주순환도로 사건에서 사업시행법인이 청구한 미지급 자금제공금 4,890백만원(약 48.9억원)을 기준으로, ICC 국제중재와 대한상사중재원(KCAB) 국제중재의 비용 구조를 실증적으로 비교·분석해 보면 다음과 같다. 이 분석은 동일한 청구금액에 대해 어느 중재기관을 선택하느냐에 따라 당사자들이 부담해야 하는 비용이 얼마나 차이가 나는지를 보여준다.(상세 비교표는 말미의 부록 참조)</span></p><p><span>&lt;광주순환도로 사건 청구금액(48.9억원) 기준 중재기관별 비용 비교표&gt;</span></p><figure class='table-figure'><table><thead><tr><th><span>중재기관</span></th><th><span>관리비용</span></th><th><span>중재인 보수(3인)</span></th><th><span>총 비용(범위)</span></th><th><span>평균 비용</span></th><th><span>비용 배율</span></th></tr></thead><tbody><tr><td><span>KCAB 국제중재</span></td><td><span>2,525만원</span></td><td><span>0.50억~2.08억원</span></td><td><span>0.75억~2.33억원</span></td><td><span>1.54억원</span></td><td><span>기준(1.0배)</span></td></tr><tr><td><span>ICC 국제중재</span></td><td><span>5,398만원</span></td><td><span>1.15억~5.14억원</span></td><td><span>1.69억~5.68억원</span></td><td><span>3.69억원</span></td><td><span>2.40배</span></td></tr><tr><td><span>비용 차이</span></td><td><span>+2,873만원</span></td><td><span>+0.65억~3.06억원</span></td><td><span>+0.94억~3.35억원</span></td><td><span>+2.15억원</span></td><td><span>-</span></td></tr></tbody></table></figure><h4 id='1-kcab-국제중재-비용-산정'><span>(1) KCAB 국제중재 비용 산정</span></h4><p><span>대한상사중재원 국제중재규칙에 따라 청구금액 4,890백만원에 대한 중재비용을 산정한 결과는 다음과 같다.</span><sup class='md-footnote'><a href='#dfref-footnote-24' name='ref-footnote-24'>24</a></sup><span> </span></p><p><span>먼저 관리요금은 별표1 제2조에 따라 산정된다. 청구금액이 1억원 초과 50억원 이하 구간(단계 Ⅳ)에 해당하므로, 계산식은 &quot;1,300,000원 + (분쟁금액 - 100,000,000원) × 0.5%&quot;가 적용된다.</span><sup class='md-footnote'><a href='#dfref-footnote-25' name='ref-footnote-25'>25</a></sup><span> 이에 따라 관리요금은 1,300,000원 + (4,890,000,000원 - 100,000,000원) × 0.5% = 25,250,000원(약 2,525만원)으로 산정된다.</span></p><p><span>중재인 보수는 별표2 제1조에 따라 산정되는데, 3인 중재판정부를 전제로 한다.</span><sup class='md-footnote'><a href='#dfref-footnote-26' name='ref-footnote-26'>26</a></sup><span> 청구금액이 10억원 초과 50억원 이하 구간(구간 Ⅴ)에 해당하므로, 중재인 1인당 최소액은 &quot;7,000,000원 + (분쟁금액 - 1,000,000,000원) × 0.25%&quot;로 계산되어 16,725,000원이며, 최대액은 &quot;30,500,000원 + (분쟁금액 - 1,000,000,000원) × 1%&quot;로 계산되어 69,400,000원이다. 3인 중재판정부의 경우 총 중재인 보수는 최소 50,175,000원(약 5천만원)에서 최대 208,200,000원(약 2.08억원) 사이에서 결정된다.</span></p><p><span>따라서 KCAB 국제중재의 총 비용은 관리요금과 중재인 보수를 합산한 75,425,000원(약 0.75억원)에서 233,450,000원(약 2.33억원) 범위 내에서 결정된다.</span><sup class='md-footnote'><a href='#dfref-footnote-27' name='ref-footnote-27'>27</a></sup><span> 이는 평균적으로 약 1.54억원 수준이다.</span></p><h4 id='2-icc-국제중재-비용-산정'><span>(2) ICC 국제중재 비용 산정</span></h4><p><span>ICC 국제중재의 경우, 청구금액을 USD로 환산하여야 한다. 2025년 10월 27일 기준 환율(1 USD = 1,430 KRW) 적용하면,</span><sup class='md-footnote'><a href='#dfref-footnote-28' name='ref-footnote-28'>28</a></sup><span> 청구금액 4,890백만원은 약 USD 3,419,580에 해당한다.</span></p><p><span>ICC Arbitration Rules Appendix III(2017 scales)에 따라 Administrative Expenses를 산정하면, USD 2,000,001 ~ USD 5,000,000 구간이 적용되어 &quot;USD 31,215 + 0.46% × (청구액 - USD 2,000,000)&quot;의 계산식으로 USD 37,745(약 5,398만원)가 산정된다.</span><sup class='md-footnote'><a href='#dfref-footnote-29' name='ref-footnote-29'>29</a></sup></p><p><span>중재인 보수(Arbitrator&#39;s Fees)는 동일 구간에서 3인 중재판정부 기준으로, 중재인 1인당 최소 USD 26,840(최소: USD 21,517 + 0.375% × USD 1,419,580)에서 최대 USD 119,916(최대: USD 100,170 + 1.391% × USD 1,419,580) 사이에서 결정된다. 3인 총액은 최소 USD 80,521(약 1.15억원)에서 최대 USD 359,749(약 5.14억원)이다.</span><sup class='md-footnote'><a href='#dfref-footnote-30' name='ref-footnote-30'>30</a></sup></p><p><span>따라서 ICC 국제중재의 총 비용은 USD 118,266(약 1.69억원)에서 USD 397,494(약 5.68억원) 범위로, 평균적으로 약 3.69억원 수준이다.</span></p><h4 id='3-비교분석-및-비용-차이'><span>(3) 비교·분석 및 비용 차이</span></h4><p><span>비교·분석 결과, ICC 국제중재가 KCAB 국제중재에 비해 최소 0.94억원(125%)에서 최대 3.35억원(244%)까지 더 많은 비용이 소요되며, 평균적으로는 약 2.15억원(140%) 더 비싼 것으로 나타났다.</span><sup class='md-footnote'><a href='#dfref-footnote-31' name='ref-footnote-31'>31</a></sup><span> 관리비용만 보더라도 ICC가 KCAB보다 약 2.14배 높으며, 중재인 보수는 최소 2.29배에서 최대 2.47배까지 높다.</span><sup class='md-footnote'><a href='#dfref-footnote-32' name='ref-footnote-32'>32</a></sup></p><h4 id='4-실제-총-비용-쌍방의-변호사-비용의-고려'><span>(4) 실제 총 비용: 쌍방의 변호사 비용의 고려</span></h4><p><span>위 비용은 중재기관 비용과 중재인 보수만을 포함한 것으로, 실제 당사자들이 부담하는 총 비용은 이보다 훨씬 높다. 특히 ICC 국제중재의 경우 변호사 비용을 포함하여 3.2에서 언급한 바와 같은 추가 비용이 필연적으로 발생한다. </span></p><h2 id='43-두-사례의-비교분석과-시사점'><span>4.3 두 사례의 비교·분석과 시사점</span></h2><h3 id='431-정량적-비교'><span>4.3.1 정량적 비교</span></h3><p><span>용인경전철 ICC 국제중재와 광주순환도로 대한상사중재원 중재를 정량적으로 비교하면 그 차이가 극명하게 드러난다.</span></p><p><span>&lt;용인경전철(ICC 국제중재) vs 광주순환도로(대한상사중재원 국제중재) 비교표&gt;</span></p><figure class='table-figure'><table><thead><tr><th><span>비교 항목</span></th><th><span>용인경전철 (ICC)</span></th><th><span>광주순환도로 (대한상사중재원)</span></th><th><span>차이점 요약</span></th></tr></thead><tbody><tr><td><span>중재 대리인 법률비용</span></td><td><span>99억 원 이상</span></td><td><span>수억 원 추정</span></td><td><span>20배 이상 차이</span></td></tr><tr><td><span>중재인 국적</span></td><td><span>외국인</span></td><td><span>한국인</span></td><td><span>-</span></td></tr><tr><td><span>중재 언어</span></td><td><span>영어</span></td><td><span>한국어</span></td><td><span>-</span></td></tr><tr><td><span>전문가 증인 활용</span></td><td><span>다수 활용</span></td><td><span>불필요</span></td><td><span>-</span></td></tr><tr><td><span>번역·통역 필요성</span></td><td><span>필수</span></td><td><span>불필요</span></td><td><span>-</span></td></tr><tr><td><span>판정 이행 절차</span></td><td><span>판정 후 재구조화 필요</span></td><td><span>판정 즉시 이행 가능</span></td><td><span>-</span></td></tr></tbody></table></figure><hr /><p><span>이러한 차이점들은 단순한 비용 및 언어의 양적 차이에 그치지 않고, 분쟁해결 구조 전체가 ‘질적으로 전혀 다른 패러다임’ 위에 서 있음을 보여준다. ICC 국제중재는 글로벌 스탠다드를 따르는 정교한 절차이지만, 한국의 민간투자사업 분쟁에는 과도하게 복잡하고 비용이 많이 든다. 반면 대한상사중재원 중재는 한국의 법적, 문화적 맥락에 최적화된 효율적인 해결 방법을 제공한다.</span></p><h3 id='432-정책적-시사점'><span>4.3.2 정책적 시사점</span></h3><p><span>두 사례의 비교는 명확한 정책적 시사점을 제공한다. </span></p><p><span>첫째, 외국 국제중재기관의 국제중재가 항상 최선의 선택은 아니라는 것이다. 국제중재는 국제적 요소가 있는 분쟁에서는 중립성과 집행력 측면에서 장점이 있지만, 순수한 국내 분쟁에서는 오히려 비효율적일 수 있다. 특히 공법적 요소가 강한 민간투자사업 분쟁에서는 국내 중재가 더 적합할 수 있다. </span></p><p><span>둘째, 대한상사중재원의 역량이 충분히 검증되었다는 것이다. 광주순환도로 사례는 대한상사중재원이 복잡한 민간투자사업 분쟁을 신속하고 공정하게 해결할 수 있는 역량을 갖추고 있음을 보여준다. 따라서 대한상사중재원 중재를 민간투자사업 분쟁해결의 표준으로 삼는 것이 합리적이다. </span></p><p><span>셋째, 중재 절차의 유연성이 중요하다는 것이다. 광주순환도로 사례에서 당사자들이 국내 사건임에도 국제중재규칙을 선택한 것은, 절차의 유연성과 당사자 자치를 중시했기 때문이다. 이는 중재규칙의 개선 방향에 대한 시사점을 제공한다. </span></p><p><span>넷째, 비용 효율성이 사업의 지속가능성에 직접적 영향을 미친다는 것이다. 용인경전철의 천문학적 중재 비용은 사업 자체를 위태롭게 했지만, 광주순환도로의 합리적 비용은 사업의 계속적 운영을 가능하게 했다. 분쟁해결 비용이 과도하면 공공 서비스 제공이라는 본래 목적 달성이 어려워진다.</span></p><h1 id='제5장-표준실시협약-중재조항의-역사적-변천과-비판적-분석'><span>제5장 표준실시협약 중재조항의 역사적 변천과 비판적 분석</span></h1><h2 id='51-2010년-표준실시협약의-선택적-중재합의'><span>5.1 2010년 표준실시협약의 선택적 중재합의</span></h2><h3 id='511-조문의-구조와-내용'><span>5.1.1 조문의 구조와 내용</span></h3><p><span>2010년 수익형 민자사업(BTO) 표준실시협약은 한국 민간투자사업 역사상 처음으로 중재를 명시적인 분쟁해결 수단으로 규정했다는 점에서 획기적인 진전이었다. 제76조는 분쟁해결의 기본 구조를 제시하고, 제77조는 중재 절차의 세부사항을 규정했다. 제76조는 3단계 분쟁해결 구조를 채택했다. 제1항에서는 신의성실 원칙에 따른 상호 협의를 우선적 해결 방법으로 제시했다.</span><sup class='md-footnote'><a href='#dfref-footnote-33' name='ref-footnote-33'>33</a></sup><span> 이는 한국의 관계 중심적 문화를 반영한 것으로, 공식적인 분쟁해결 절차에 앞서 당사자 간 자율적 해결을 도모하려는 취지였다. </span></p><p><span>제2항은 협의가 실패할 경우 제77조(중재)에 따른 절차에 의하여 해결하도록 규정했다. 제3항은 당사자간의 합의로 중재에 회부되지 못하는 경우 법원의 소송으로 해결하도록 규정했다. 제77조는 중재를 선택할 경우의 구체적 절차를 상세히 규정했지만 제1항에서 “협약당사자는 (중략) 중재로 해결되도록 합의할 수 있다”고 규정하여 이른바 ‘선택적 중재합의’라는 법적 하자를 내포하고 있었다.</span></p><h3 id='512-선택적-중재합의의-법적-하자'><span>5.1.2 선택적 중재합의의 법적 하자</span></h3><p><span>2010년 표준실시협약의 &quot;당사자 간 합의에 따라&quot; 중재 또는 소송을 선택하는 방식은 전형적인 선택적 중재합의에 해당한다. 그런데 대법원은 이미 대법원 2003. 8. 22. 선고 2003다318 판결을 통해 선택적 중재조항의 효력에 대한 명확한 법리를 확립한 바 있었다. </span></p><p><span>대법원은 해당 판결에서 “이른바 선택적 중재조항에서 계약의 일방 당사자가 상대방에 대하여 중재절차를 선택하여 그 절차에 따라 분쟁해결을 요구하고 이에 대하여 상대방이 별다른 이의 없이 중재절차에 임하였을 때 비로소 중재합의로서 효력이 있다&quot;고 판시했다. 이는 선택적 중재조항이 그 자체로는 확정적인 중재합의가 아니며, 분쟁 발생 후 양 당사자의 사실상 동의가 있어야만 중재합의로서 효력을 갖는다는 의미였다. </span></p><p><span>대법원 2004. 11. 11. 선고 2004다42166 판결은 이를 더욱 구체화했다. 대법원은 “상대방이 중재신청에 대한 답변서에서 중재합의의 부존재를 적극적으로 주장하는 경우 중재합의로서의 효력이 없다&quot;고 판시했다. 즉, 상대방이 중재절차 초기에 명시적으로 반대하면 선택적 중재조항은 무효가 된다는 것이다. 이러한 대법원 판례의 논리는 중재합의의 본질에 근거한다. 중재합의는 헌법상 보장된 재판청구권을 포기하고 사적 분쟁해결절차를 선택하는 것이므로, 그 의사가 명확하고 확정적이어야 한다. 선택적 조항은 이러한 확정성이 결여되어 있으므로, 추가적인 동의 없이는 중재합의로서 효력을 인정할 수 없다는 것이다. 물론 선택적 중재합의에 대한 원칙 무효설에 대해서는 여러 비판이 존재한다.</span><sup class='md-footnote'><a href='#dfref-footnote-34' name='ref-footnote-34'>34</a></sup><span> </span></p><p><span>2010년 표준실시협약 제76조 제2항의 &quot;당사자 간 합의에 따라&quot;라는 문구는 바로 이러한 선택적 중재합의에 해당한다. 따라서 실시협약 체결 시 이 조항에 합의했다 하더라도, 실제 분쟁 발생 시 일방이 중재를 거부하면 중재로 갈 수 없게 된다. 이는 중재조항을 둔 의미를 무색하게 만드는 것이었다.</span></p><h3 id='513-정책-결정-과정의-문제점'><span>5.1.3 정책 결정 과정의 문제점</span></h3><p><span>2010년 표준실시협약에 선택적 중재합의를 도입한 것은 정책 결정 과정의 심각한 문제를 드러낸다. 대법원이 이미 2003년과 2004년에 선택적 중재조항의 법적 하자를 명확히 판시했음에도 불구하고, 2010년에 이를 표준실시협약에 도입한 것은 법리적 검토가 불충분했던 것으로 추정할 수 있다. 그 원인은 여러 가지로 추정된다. </span></p><p><span>첫째, 정책 당국이 대법원 판례를 충분히 검토하지 않았을 가능성이다. </span></p><p><span>둘째, 중재와 소송을 병렬적으로 제시하는 것이 당사자 자치를 존중하는 진보적인 접근이라고 오해했을 가능성이다. </span></p><p><span>셋째, 정치적 타협의 산물일 가능성도 있다. 중재를 전면 도입하기에는 부담스럽고, 소송만을 고집하기에는 시대적 흐름에 뒤처지는 상황에서, 양자를 모두 언급하는 절충안을 택했을 수 있다. 그러나 법적 안정성을 희생한 정치적 타협은 결과적으로 더 큰 혼란을 초래했다.</span></p><h2 id='52-2020년-표준실시협약의-정책-후퇴'><span>5.2 2020년 표준실시협약의 정책 후퇴</span></h2><h3 id='521-중재조항의-본문-삭제'><span>5.2.1 중재조항의 본문 삭제</span></h3><p><span>2020년 표준실시협약 개정은 한국 민간투자사업 분쟁해결 정책의 명백한 후퇴였다. 개정된 제76조는 중재에 대한 언급을 본문에서 완전히 삭제하고, 중재 합의하는 경우를 별도 박스로 언급하며 전속적 관할 합의를 선택할 수 있도록 하였다. 개정된 제76조 본문은 다음과 같은 구조를 갖게 되었다. 제1항은 여전히 신의성실 원칙에 따른 상호 협의를 규정했다. 제4항은 &quot;협약당사자는 분쟁해결을 위하여 민간투자법에 의하여 설치된 민간투자사업분쟁조정위원회의 조정을 활용하여 분쟁을 해결할 수 있다&quot;고 규정했다. 이러한 변경의 의미는 정부는 더 이상 중재를 민간투자사업 분쟁해결의 표준적 방법으로 보지 않는다는 것으로 해석할 수 있다. 본문에서 삭제하고 후순위로 중재를 선택할 수 있도록 한 것은 정책적 우선순위의 변화를 반영한 것으로 볼 수 있다.</span></p><h3 id='522-정책-후퇴의-배경-용인경전철-트라우마'><span>5.2.2 정책 후퇴의 배경: 용인경전철 트라우마</span></h3><p><span>2020년 개정의 배경에는 용인경전철 ICC 국제중재의 충격이 있었던 것으로 추정된다. 대리인 법률비용만 99억원 이상이 소요된 것은 정책 당국에 큰 충격을 주었다. 그러나 정책 당국은 잘못된 교훈을 도출했다. 용인경전철 사건의 문제는 중재 자체가 아니라 다음과 같은 특수한 요인들의 결합이었다. 첫째, ICC라는 외국 중재기관을 이용한 것이다. 둘째, 중재 언어를 영어로 하고, 외국인 중재인을 선임으로 인해 한국법과 한국 민간투자사업의 특수성을 설명하는 데 막대한 비용이 소요된 것이다. 만약 용인경전철 분쟁이 대한상사중재원에서 한국인 중재인에 의해 한국어로 진행되었다면, 비용과 시간은 현저히 줄어들었을 것이다. 설령 외국인 중재인이라고 할지라도 ICC보다는 훨씬 합리적인 비용이 발생했을 것이다. 실제로 2021년 광주순환도로 사건이 이를 증명했다. 광주순환도로는 대한상사중재원 국제중재를 통해 4개월 만에 수억원의 비용으로 분쟁을 해결하였다. 그러나 정책 당국은 이러한 구체적 분석 없이 &quot;중재=고비용&quot;이라는 단순한 등식을 설정하고, 중재 자체를 배제하는 방향으로 정책을 선회한 것으로 추정해 볼 수 있다. </span></p><h3 id='523-민간투자사업분쟁조정위원회-중심-체계의-한계'><span>5.2.3 민간투자사업분쟁조정위원회 중심 체계의 한계</span></h3><p><span>2020년 개정 표준실시협약은 민간투자사업분쟁조정위원회를 분쟁해결의 선택지로 추가했다. 그러나 이 위원회는 이미 사실상 유명무실한 기구였다. 각주 14에서 살펴 본 바와 같이 위원회는 2022년부터 2023년까지 단 2회의 출석회의만 개최되었고, 3년간 집행된 예산도 없다. 제3장 3.3에서 언급한 대로 조정위원회 중심 체계의 문제점은 명백하고, 위원회는 사실상 잊힌 제도이다. 앞서 제3장 3.1절에서 검토한 바와 같이, 법원 소송은 장기화, 전문성 부족, 예측불가능성 등의 문제를 안고 있다. 결국 2020년 개정은 이미 문제가 증명된 두 가지 방법(조정위원회와 법원 소송)만을 남겨놓고, 실효성이 검증된 중재를 배제한 것이었다.</span></p><h3 id='524-한국-표준실시협약의-개선-방향'><span>5.2.4 한국 표준실시협약의 개선 방향</span></h3><p><span>한국의 표준실시협약은 다음과 같은 방향으로 개선이 필요하다. 첫째, 소송 대신 중재를 최종적이고 구속력 있는 분쟁해결 수단으로 명시하고, 대한상사중재원을 중재기관으로 지정해야 한다. 굳이 비싼 국제중재기관을 이용할 필요가 없다. 대한상사중재원은 충분한 역량을 갖추고 있으며, 한국법과 한국 실무에 정통한 중재인을 보유하고 있다. 둘째, 단계적 분쟁해결 절차를 체계화해야 한다. 협의-조정-중재의 3단계 구조를 명확히 하고, 각 단계마다 시한을 설정해야 한다. 또한 중재절차 중에도 언제든지 민간투자사업분쟁조정위원회 조정이 아닌, 대한상사중재원의 조정이 가능하도록 하고, 조정이 성립되는 경우 화해중재판정으로 구속력을 부여하는 중재-조정-중재(Arb-Med-Arb) 구조를 적극 도입하여야 한다. 이는 분쟁의 조기 해결을 유도하고 비용을 절감하는 효과가 있다.</span></p><p><span>특히 민자사업과 관련된 분쟁의 유형 중 실시협약 체결 이후 변경된 사정에 따른 각종 문제들, 예컨대 자금재조달과 법인세 인하효과, 관리운영권 양도, 사업시행 조건의 변동(사용료인하, 운영수입보장축소, 무상사용기간단축등) 등 당사자 간의 협상으로 실시협약이 변경되어야 하는 내용을 함축하는 법률분쟁들은 그 성격상 소송이나 중재로 해결하기 어렵고, 당사자간의 협상이나 조정으로 해결되어야 할 성격을 갖고 있으므로 조정의 적극적인 활용이 필요하다</span><sup class='md-footnote'><a href='#dfref-footnote-35' name='ref-footnote-35'>35</a></sup><span>. 예를 들어 중재절차 중이더라도 조정절차를 개시하여 조정절차 중에 실시협약 변경협상을 진행할 수도 있을 것이다. </span></p><h1 id='제6장-민간투자사업-분쟁의-이론적-분석틀'><span>제6장 민간투자사업 분쟁의 이론적 분석틀</span></h1><p><span>제2장 2.2절 에서 논의한 바와 같이 민간투자사업의 이중적 성격은 분쟁 발생시 관할 결정의 복잡성을 야기한다. 그리고 이중성 이외에도 분쟁의 원인을 다음과 같은 추가적인 이론적 틀에 따라 분석해 볼 수 있다.</span></p><h2 id='61-문화-법적-커뮤니케이션-갭-이론'><span>6.1 문화-법적 커뮤니케이션 갭 이론</span></h2><h3 id='611-hall의-고맥락-저맥락-문화-이론의-적용'><span>6.1.1 Hall의 고맥락-저맥락 문화 이론의 적용</span></h3><p><span>3.2.3에서 살펴본 Edward T. Hall의 문화 이론은 용인경전철 ICC 국제중재의 고비용 구조를 설명하는 유용한 분석틀을 제공한다. Hall은 문화를 고맥락(high-context)과 저맥락(low-context)으로 구분했는데, 이는 커뮤니케이션에서 맥락에 의존하는 정도의 차이를 나타낸다. </span></p><p><span>한국은 전형적인 고맥락 문화에 속한다. 고맥락 문화에서는 메시지의 의미가 명시적인 언어보다는 맥락, 관계, 비언어적 신호 등을 통해 전달된다. 계약서에 모든 것을 명시하기보다는 신의성실 원칙과 상호 이해에 의존하며, 장기적 관계를 중시한다. 반면 영미법계는 저맥락 문화에 속한다. 저맥락 문화에서는 메시지가 명시적이고 직접적인 언어로 전달되며, 계약서에 모든 권리와 의무를 상세히 규정하는 것을 중시한다. 법적 확실성과 예측가능성을 중요하게 여기며, 증거제출과 관련한 내용을 포함하여 분쟁의 세부적인 절차들의 엄격성을 중시한다. </span></p><p><span>이러한 문화적 차이는 국제중재에서 다음과 같은 문제를 야기한다. 첫째, 위와 같은 문화적 배경은 영미법이 구두증거배제의 원칙(Parol evidence rule)을 가지고 있는 점으로 나타난다. 둘째, 한국 측은 상황 변화에 따른 유연한 해석을 기대하지만, 외국인 중재인은 계약 문언의 엄격한 해석을 고수한다. 셋째, 한국 측은 형평과 신의칙을 강조하지만, 외국인 중재인은 법적 권리와 의무에 초점을 맞춘다.</span></p><h3 id='612-국제중재에서의-커뮤니케이션-갭과-비용-증가---parol-evidence-rule구두증거-배제-원칙'><span>6.1.2 국제중재에서의 커뮤니케이션 갭과 비용 증가 - parol evidence rule(구두증거 배제 원칙)</span></h3><p><span>고맥락 문화와 저맥락 문화의 충돌은 국제중재에서 커뮤니케이션 갭을 야기하고, 이는 직접적으로 비용 증가로 이어진다. </span></p><p><span>첫째, 문화적 번역의 필요성이다. 언어적 번역을 넘어서 문화적 맥락을 설명해야 한다. 이를 위해 전문가 증인이 필요하고, 방대한 자료 제출이 요구된다. </span></p><p><span>둘째, 한국인끼리는 당연하게 받아들이는 전제들을 일일이 설명하고 증명해야 한다. </span></p><p><span>셋째, 증거 기준의 차이이다. 이로 인해 한국 측은 불리한 위치에 놓이거나, 문서화되지 않은 사실을 증명하기 위해 많은 증인과 정황 증거를 제시해야 한다.</span></p><p><span>이러한 문화적 충돌은 대륙법계에는 존재하지 않는 영미법의 Parol Evidence Rule(구두증거 배제 원칙)에서 두드러진다. Parol Evidence Rule(구두증거 배제 원칙)은 영미법의 독특한 규칙이다. 쉽게 말해, &#39;계약서에 명시되지 않은 내용은 인정하지 않는다&#39;는 원칙이다. </span></p><p><span>예를 들어, 계약 전에 구두로 &#39;이런저런 상황에서는 유연하게 대응하자&#39;고 합의했더라도, 이것이 계약서에 없으면 법적으로 인정되지 않는다. 반면 한국법은 이와 같은 구두증거 배제 원칙을 계약서에 명시하지 않는 이상 계약서에 없는 내용도 다른 증거를 통해 증명되는 경우 법원이 그 유효성을 인정할 수 있다. </span></p><p><span>Parol evidence rule은 &quot;완전하고 최종적인 서면 계약(integrated agreement)이 존재하는 경우, 계약 체결 전 또는 체결 당시의 구두 합의나 서면 합의를 증거로 제출하여 계약 내용을 변경하거나 모순되게 해석할 수 없다&quot;는 원칙으로, Restatement (Second) of Contracts §213은 &quot;통합된 계약은 그와 모순되는 범위에서 이전의 합의를 무효화한다(A binding integrated agreement discharges prior agreements to the extent that it is inconsistent with them)&quot;고 규정한다.</span><sup class='md-footnote'><a href='#dfref-footnote-36' name='ref-footnote-36'>36</a></sup><span> </span></p><p><span>이 원칙은 저맥락 문화의 핵심 특징인 문언우선주의(literal interpretation)와 Four Corners Rule을 반영한다. 계약의 의미는 오직 &quot;문서의 네 귀퉁이(four corners)&quot; 안에서만 찾아야 하며, 당사자 간의 사전 협상, 구두 합의, 거래 관행은 원칙적으로 증거로 채택되지 않는다. 영미법계 중재인들은 명시적 문언에 기반한 해석만을 허용함으로써 법적 예측가능성과 안정성을 확보하려는 저맥락 법문화 속에서 훈련받았으며, 이러한 인식론적 전제는 그들의 증거 평가와 사실 인정 과정 전반에 깊이 내재되어 있다.</span></p><p><span>이와 대조적으로 한국 민법은 계약 해석에서 고맥락적 접근을 취한다. 한국법은 신의성실의 원칙(민법 제2조)을 통해 계약의 문언뿐 아니라 당사자 간의 신뢰관계와 거래관행을 종합적으로 고려하며, 계약에 명시되지 않은 사항도 &quot;신의칙&quot;에 따라 법원이 변론의 전취지를 고려하여 보충적으로 해석할 수 있다. 한국 법원은 당사자의 진정한 의사(眞意)를 파악하기 위해 계약 전후의 정황, 협상 과정, 당사자 간의 지속적 관계를 모두 고려하는데, 이는 고맥락 문화에서 &quot;말하지 않아도 이해되는 것&quot;을 중시하는 커뮤니케이션 방식의 법적 표현이라 할 수 있다. </span></p><p><span>한국 민사소송법에는 parol evidence rule에 해당하는 명문 규정이 존재하지 않으며, 구두 합의나 거래 관행도 자유롭게 증거로 제출 가능하고, 영미법상 원칙적으로 제출이 금지되는 성격증거(character evidence)에 해당하는 정황증거들도 제출이 가능하다. 민간투자사업의 실시협약 역시 이러한 고맥락 법문화를 전제로 작성되어, 20-30년의 장기 계약의 공백에 대한 법원의 보충적 해석을 기대한다.</span></p><p><span>그러나 한국 민간투자사업 분쟁이 국제중재로 진행될 때, 이러한 법문화 차이는 세 가지 경로를 통해 비용을 급증시킨다. </span></p><p><span>첫째, 언어적 번역을 넘어선 법문화적 맥락 번역의 필요성과 암묵적 전제의 명시화 부담이다. Parol evidence rule의 사고방식에 익숙한 저맥락 중재인은 실시협약에 명시되지 않은 사항을 존재하지 않는 것으로 간주하므로, 한국인끼리는 당연하게 받아들이는 전제들을 일일이 증명해야 하며, 당사자 간 사전 협의, 회의록, 이메일 등 방대한 맥락 증거(contextual evidence)를 제출해야 한다. 이는 모두 영어로 번역되어야 하므로 페이지당 수만원 수준의 번역비가 누적되어 수억원에 달할 수 있다. </span></p><p><span>둘째, 증거 기준의 구조적 불균형이다. 저맥락 중재인은 문서화된 증거(documentary evidence)를 압도적으로 중시하는데, 고맥락 문화에서는 중요한 합의도 구두로 이루어지거나 회의록에 간략히 기록되는 경우가 많아 한국 측은 구조적으로 불리한 위치에 놓인다. 문서화되지 않은 사실을 증명하기 위해 다수의 증인과 정황 증거를 제시해야 하며, 각 증인의 증언 준비와 교차신문에 막대한 시간과 비용이 소요된다. </span></p><p><span>용인경전철 ICC 중재가 99억원의 소송비용으로 귀결된 것은, 단순히 중재 자체의 문제가 아니라 고맥락-저맥락 법문화 충돌과 Parol Evidence Rule의 장벽이 복합적으로 작용한 결과로 해석된다. 이러한 영향으로 한국의 법문화에 익숙한 외국 중재인들은 이른바 단골 중재인이 되어 당사자들에 의해서 여러 한국 관련 사건들의 중재인으로 지명되고 고착화 되는 경향마저 보인다.</span></p><h2 id='62-불완전계약-이론과-위험배분-문제'><span>6.2 불완전계약 이론과 위험배분 문제</span></h2><h3 id='621-hart의-불완전계약-이론'><span>6.2.1 Hart의 불완전계약 이론</span></h3><p><span>Oliver Hart의 불완전계약 이론은 민간투자사업 분쟁의 필연성을 설명하는 중요한 이론적 틀이다. </span></p><p><span>Hart에 따르면, 현실의 계약은 거래비용과 제한된 합리성으로 인해 필연적으로 불완전하며, 이는 재협상과 분쟁의 원인이 된다.</span><sup class='md-footnote'><a href='#dfref-footnote-37' name='ref-footnote-37'>37</a></sup><span> 민간투자사업 실시협약은 불완전계약의 전형적 예이다. 20-30년의 장기간 동안 발생할 수 있는 모든 상황을 예측하고 계약에 명시하는 것은 불가능하다. </span></p><p><span>기술 발전, 경제 환경 변화, 법제도 변경, 사회적 선호 변화 등 수많은 변수가 존재하며, 이들의 조합은 무한대에 가깝다. 설령 예측이 가능하더라도, 이를 모두 계약에 명시하는 데 드는 거래비용은 비현실적으로 높을 것이다. 불완전계약의 문제는 재산권과 통제권의 배분에서 특히 두드러진다. 계약에 명시되지 않은 상황이 발생했을 때, 누가 의사결정권을 갖는가? 예상치 못한 이익이나 손실은 어떻게 배분되는가? 이러한 문제는 민간투자사업에서 빈번하게 발생하며, 합의점을 찾지 못하면 분쟁으로 이어진다.</span></p><h3 id='622-민간투자사업의-위험배분-구조'><span>6.2.2 민간투자사업의 위험배분 구조</span></h3><p><span>민간투자사업은 다양한 위험을 내포하고 있으며, 이러한 위험을 정부와 민간 사이에 어떻게 배분할 것인가는 실시협약의 핵심 내용이다. 주요 위험과 일반적인 배분 원칙은 다음과 같다. 수요위험은 가장 논란이 많은 위험이다. 초기에는 민간이 전적으로 부담하는 것이 원칙이었으나, 과도하게 낙관적인 수요 예측으로 인한 사업 실패가 속출하자 MRG 제도가 도입되었다. 그러나 MRG가 과도한 재정 부담을 야기하자 다시 폐지되었고, 현재는 BTO-rs(위험분담형), BTO-a(손익공유형) 방식 등 절충적 방안이 모색되고 있다.</span><sup class='md-footnote'><a href='#dfref-footnote-38' name='ref-footnote-38'>38</a></sup><span> </span></p><h3 id='623-위험배분의-불완전성과-분쟁'><span>6.2.3 위험배분의 불완전성과 분쟁</span></h3><p><span>실시협약상 위험배분은 필연적으로 불완전하며, 이는 분쟁의 주요 원인이 된다. </span></p><p><span>첫째, 예상치 못한 새로운 위험이 출현한다. COVID-19 팬데믹은 그 좋은 예이다. 이것이 불가항력인지, 수요위험의 일부인지 명확하지 않다. </span></p><p><span>둘째, 위험의 경계가 모호하다. 예를 들어, 경쟁 노선의 개통으로 교통량이 감소한 경우, 어디까지를 경쟁 노선으로 보아야 할지, 경쟁 노선임을 인정한다면 이것이 수요위험인지 정부의 정책 변경 위험인지 명확하지 않다. 양측은 자신에게 유리한 해석을 주장하며, 이는 분쟁으로 이어진다. </span></p><p><span>셋째, 위험의 상호연관성이 고려되지 않는다. 실시협약은 각 위험을 개별적으로 다루지만, 실제로는 여러 위험이 동시에 발생하고 상호작용한다. 금융위기가 발생하면 수요 감소, 금리 상승, 건설비 증가가 동시에 일어날 수 있는데, 이러한 복합적 상황에 대한 대응 방안은 명확하지 않다. 이러한 위험배분의 불완전성은 실시협약 변경과 재협상의 필요성을 야기한다. 그러나 재협상 과정 자체가 새로운 분쟁의 원인이 되기도 한다. 어느 정도의 상황 변화가 협약 변경을 정당화하는가? 협약 변경의 범위는 어디까지인가? 이러한 문제에 대한 명확한 기준이 없어 당사자들은 끝없는 논쟁에 빠지게 된다.</span></p><h2 id='63-제도적-신뢰-부족과-분쟁-심화'><span>6.3 제도적 신뢰 부족과 분쟁 심화</span></h2><h3 id='631-정부-신뢰성의-문제'><span>6.3.1 정부 신뢰성의 문제</span></h3><p><span>민간투자사업에서 정부의 신뢰성은 사업의 성패를 좌우하는 핵심 요소이다. 그러나 한국에서는 정권 교체나 정치적 압력에 따라 정부 정책이 자주 변경되어, 민간사업자의 신뢰를 약화시켜 왔다. 가장 대표적인 예가 최소운영수입보장(MRG) 정책의 변화이다. 정부는 초기에 민간투자를 유인하기 위해 MRG를 도입했으나, 재정 부담이 커지자 일방적으로 폐지했다. 이미 체결된 실시협약의 MRG는 유지되었지만, 정부는 지속적으로 자발적 반납을 압박하고 사업재구조화를 유도했다.</span><sup class='md-footnote'><a href='#dfref-footnote-39' name='ref-footnote-39'>39</a></sup><span> 이러한 압박은 계약의 신성함(sanctity of contract) 원칙을 훼손하는 것으로, 민간사업자의 불신을 초래할 수 있다. </span></p><p><span>통행료 정책도 일관되지 않았다. 선거를 앞두고 정치권이 통행료 인하를 공약하면, 정부는 민간사업자에게 인하를 압박한다. 그러나 통행료는 민간사업자가 투자비를 회수하는 유일한 수단이므로 민간사업자는 쉽사리 압박에 굴복하지 않는다. 정부는 공익을 명분으로 압박을 정당화했지만, 민간사업자는 이를 계약 위반으로 받아들였다. 결국 정부는 감독명령이나 공익처분과 같은 행정처분권한을 발동하게 되고, 이는 곧 행정소송으로 이어지게 된다. </span></p><p><span>이러한 패턴은 민간사업자로 하여금 방어적 태도를 취하게 만들었다.</span><sup class='md-footnote'><a href='#dfref-footnote-40' name='ref-footnote-40'>40</a></sup><span> 민간사업자는 정부를 신뢰할 수 없기 때문에 모든 것을 계약에 명시하려 하고, 작은 변경에도 보상을 요구하게 되었다. 이는 거래비용을 증가시키고 분쟁 가능성을 높였다.</span></p><h3 id='632-사법-시스템에-대한-신뢰-부족'><span>6.3.2 사법 시스템에 대한 신뢰 부족</span></h3><p><span>분쟁해결 시스템에 대한 신뢰 부족도 분쟁을 심화시키는 요인이다. </span></p><p><span>법원 소송의 장기화와 예측불가능성, 민간투자사업분쟁조정위원회의 기능 부재 등으로 인해 당사자들은 국내 분쟁해결 시스템을 신뢰하지 못한다. 특히 지방자치단체가 당사자인 경우, 법원이 정치적 고려를 할 것이라는 의구심이 존재한다. 반대로 민간사업자도, 법원이 자신이 소속된 지방자치단체에 유리한 판결을 할 것이라는 우려가 있다. 이러한 불신은 당사자들로 하여금 해외기구의 국제중재를 선호하게 만든다. 국제중재는 중립적이고 정부기관과 아무런 이해상충이 없을 것이라는 기대가 있기 때문이다. 그러나 용인경전철 사례에서 보듯이, 국제중재는 막대한 비용과 시간을 요구한다. 결과적으로 당사자들은 어느 쪽도 만족스럽지 않은 상황에 놓이게 된다.</span></p><h3 id='633-전문-중재기관의-역할-부재'><span>6.3.3 전문 중재기관의 역할 부재</span></h3><p><span>한국에는 대한상사중재원이라는 전문 중재기관이 있음에도 불구하고, 민간투자사업 분쟁에서 그 역할이 제한적이었다. 이는 여러 요인이 복합적으로 작용한 결과이다. </span></p><p><span>첫째, 대한상사중재원에 대한 인식 부족이다. 많은 당사자들이 대한상사중재원을 국제중재기관만큼 신뢰하지 않았다. 특히 외국 투자자가 참여한 사업의 경우, ICC나 SIAC 같은 국제기관을 선호한다. 이는 대한상사중재원의 국제적 인지도가 낮기 때문이기도 하지만, 국내 기관에 대한 막연한 불신도 작용한다. </span></p><p><span>둘째, 민간투자사업 전문 중재인의 부족이다. 민간투자사업은 법률, 재무, 기술 등 복합적인 전문성을 요구하는데, 이를 모두 갖춘 중재인을 찾기 어렵다. 특히 고액 사건의 경우 중재인 보수가 충분하지 않아 우수한 전문가들이 중재인을 기피하는 경향도 있다. 이는 중재를 선택하는 데 있어 중요한 장애요인이 된다.</span></p><h2 id='제7장-대한상사중재원-중재-활성화를-위한-법정책-제언'><span>제7장 대한상사중재원 중재 활성화를 위한 법정책 제언</span></h2><h3 id='71-대한상사중재원의-제도적-역량과-장점'><span>7.1 대한상사중재원의 제도적 역량과 장점</span></h3><h4 id='711-조직과-인프라'><span>7.1.1 조직과 인프라</span></h4><p><span>대한상사중재원은 1966. 3. 22. 설립 이후 60년 가까운 역사를 가진 한국의 대표적인 중재기관이다. 산업통상자원부 산하 비영리 사단법인으로서 공공성과 전문성을 겸비하고 있다. 서울 본원 외에 부산 지부, 아시아/태평양 해사중재센터, 투자중재센터, 남북상사중재실, 스포츠중재센터, 중재교육원, 한국 NCP사무국를 두고 있어 전국적이고, 각 분야별 전문적인 서비스 제공이 가능하다. </span></p><p><span>대한상사중재원은 국제적 수준의 중재 시설을 갖추고 있다. 서울 본원의 경우 대규모 심리실, 중소규모 회의실, 화상회의 시설 등을 구비하고 있어 다양한 형태의 중재 절차 진행이 가능하다. 특히 COVID-19 이후 온라인 심리 시설을 대폭 강화하여, 비대면 중재도 원활하게 진행할 수 있다. 사무국의 전문성도 주목할 만하다. 중재 관리를 전담하는 전문 인력이 상주하며, 사건 관리, 중재인 선정 지원, 절차 진행 지원 등을 체계적으로 수행한다. 특히 국제사건의 경우 외국어 지원도 가능하다.</span><sup class='md-footnote'><a href='#dfref-footnote-41' name='ref-footnote-41'>41</a></sup></p><h4 id='712-중재인-풀과-전문성'><span>7.1.2 중재인 풀과 전문성</span></h4><p><span>대한상사중재원은 공시된 2023. 6. 1. 기준 국내중재인 1,191명, 국제중재인 634명의 중재인을 보유하고 있다. 이들은 법조인, 교수, 기술 전문가, 산업 전문가 등 다양한 배경을 가지고 있어, 사건의 특성에 맞는 전문 중재인 선정이 가능하다. 특히 건설, 금융, 회계, 엔지니어링 등 민간투자사업과 관련된 다양한 분야의 전문가들이 중재인으로 등록되어 있다. 이들은 한국의 민간투자사업 구조와 실무를 잘 이해하고 있어, 외국 중재인과 달리 별도의 교육이나 설명이 필요하지 않다. 중재인 교육 프로그램도 체계적이다. 대한상사중재원은 정기적으로 중재인 교육을 실시하여 최신 중재 실무와 법리를 전파한다.</span><sup class='md-footnote'><a href='#dfref-footnote-42' name='ref-footnote-42'>42</a></sup></p><h4 id='713-중재규칙의-현대성과-유연성'><span>7.1.3 중재규칙의 현대성과 유연성</span></h4><p><span>대한상사중재원은 국내중재규칙과 국제중재규칙을 별도로 운영하고 있다. 2025년 3월 1일 부터 시행 중인 개정 국내중재규칙은 신속절차, 비상중재인 제도 등 최신 국제 트렌드를 반영하고 있다. 국제중재규칙은 2025년 개정 작업 중으로 국제적 스탠다드에 근접하고 있다. </span></p><h3 id='72-표준실시협약의-제안-조문'><span>7.2 표준실시협약의 제안 조문</span></h3><p><span>표준실시협약 제76조를 다음과 같이 개정할 것을 제안한다:</span></p><p><strong><span>제76조 (분쟁의 해결)</span></strong></p><p><span>① 협약당사자는 본 협약과 관련하여 발생하는 분쟁을 신의성실의 원칙에 따라 상호 협의하여 해결하기로 한다. 협의 기간은 일방 당사자가 상대방에게 협의를 요청한 날로부터 30일로 한다.</span></p><p><span>② 제1항의 기간 내에 협의가 성립하지 않은 경우, 당사자는 대한상사중재원에 조정을 신청할 수 있다. 조정 기간은 조정인 선정일로부터 60일로 하되, 당사자 합의로 연장할 수 있다. </span></p><p><span>③ 제1항 및 제2항에 따라 해결되지 않은 모든 분쟁은 대한상사중재원의 국내(또는 국제)중재규칙에 따른 중재로 최종적으로 해결한다. 다만, 당사자는 중재절차 진행 중에도 언제든지 대한상사중재원의 조정을 신청할 수 있고, 조정절차가 진행되는 동안 중재절차는 중단하여야 하며, 중재절차 중 조정에 따라 당사자간에 화해합의가 이루어지는 경우 중재판정부는 화해중재판정을 선고하여야 한다.</span></p><p><span>④ 중재지는 서울특별시로 하고, 중재 언어는 한국어로 한다.</span></p><p><span>⑤ 당사자간에 달리 합의하지 않는 이상 중재인은 3인으로 하되, 각 당사자가 1인씩 선정하고, 양 당사자가 선정한 중재인이 합의하여 의장중재인을 선정한다. 중재인 선정에 관하여 당사자 간 합의가 이루어지지 않는 경우, 대한상사중재원이 중재인을 선정한다.</span></p><p><span>이 제안의 핵심은 사라진 민간투자사업분쟁조정위원회를 대체하여 제2항에서는 대한상사중재원의 조정절차를 명시하고, 제3항에서는 &quot;중재로 최종적으로 해결한다&quot;고 명시한 것이다. 이는 중재-조정-중재(Med-Arb-Med) 절차와 전속적 중재합의를 명확히 한 것으로, 실효성과 함께 법적 안정성을 크게 향상시킬 것이다.</span></p><h3 id='73-대한상사중재원-중재규칙의-개선'><span>7.3 대한상사중재원 중재규칙의 개선</span></h3><h4 id='731-고액-사건-중재인-보수의-현실화'><span>7.3.1 고액 사건 중재인 보수의 현실화</span></h4><p><span>대한상사중재원 국내중재규칙의 문제 중 하나는 고액 사건에 대한 중재인 보수가 사건의 중대성에 비하여 비교적 낮게 설정되어 있다는 점이다. 물론 2025년 3월 1일 개정으로 중재인 보수가 현실화 되었지만 고액 사건의 경우에도 여전히 정액제 보수 체계를 유지하고 있다. 현행 규칙에 따르면, 분쟁금액이 1조원인 경우 중재인 보수는 최소 36,400,000원에서 최대 85,200,000원 수준이다</span><span>[^9,400,000 + (9000억×0.00003) = **36,400,000**, 22,200,000 + (9000억×0.00007) = **85,200,000**, ICC의 경우 최소 약 2.03억에서 최대 약 9.48억)(1,430원=1달러)]</span><span>. </span></p><p><span>민간투자사업 분쟁은 수백억원에서 수천억원에 이른다. 용인경전철의 경우 7,786억원 규모였다. 이러한 대규모 사건을 약 6,000만원의 보수로 처리하라는 것은 해외 국제중재기구나 대한상사중재원 국제중재규칙에 비해서 너무 낮다. 문제는 우수한 전문가일수록 중재인 선임을 거부한다는 것이다. 대규모 사건은 검토할 자료가 방대하고 책임도 막중한데, 보수가 부족하기 때문이다. 결과적으로 전문성이 부족한 중재인이 선임되거나, 아예 중재 자체를 포기하고 소송으로 가는 경우가 발생한다. </span></p><p><span>이를 개선하기 위해서는 보유요율 구간을 좀 더 현실화하거나 SIAC국제중재규칙처럼 시간당 보수제(hourly rate) 도입도 고려할 필요가 있다. </span></p><h4 id='732-신속절차의-활성화'><span>7.3.2 신속절차의 활성화</span></h4><p><span>민간투자사업 분쟁이 모두 대규모인 것은 아니다. 일상적인 운영 과정에서 발생하는 소규모 분쟁도 많다. 예를 들어, 시설 보수 비용 부담, 서비스 수준 미달에 따른 감액, 소액의 손해배상 등이 그것이다. 이러한 소규모 분쟁에 대해서는 신속절차를 적극 활용해야 한다. 대한상사중재원 규칙은 당사자 간에 신속절차에 따르기로 하는 합의가 있는 경우, 신청금액이 1억원 이하인 경우 신속절차를 적용하도록 하고 있다(국내중재규칙 제46조). 단독중재인이 1회 기일로 심리를 마치고, 100일 이내에 판정하도록 하여, 비용과 시간을 크게 절감할 수 있다(국내중재규칙 제48조). 당사자들이 신속절차의 존재와 장점을 잘 모르기 때문에 민간투자사업 분쟁에서 신속절차가 잘 활용되지 못하는 것으로 이해된다. 따라서 표준실시협약에 신속절차에 대한 언급을 추가하고, 일정 금액 이하의 분쟁은 자동으로 신속절차로 회부되도록 하는 것도 고려할 만하다.</span></p><h4 id='733-전문중재인-양성-프로그램'><span>7.3.3 전문중재인 양성 프로그램</span></h4><p><span>민간투자사업 분쟁의 특수성을 고려할 때, 대한상사중재원은 민간투자사업 전문 중재인 양성 프로그램을 개설하는 것을 고려해 볼 수 있다. 또한 금융투자협회의 사회기반시설에 대한 투자운용전문인력 자격과 같은 민간투자사업 중재 전문인력 자격과정을 개설하는 것도 추가적으로 고려해 볼 수 있다. </span></p><p><span>예컨대 해당 프로그램은 다음과 같은 내용을 포함할 수 있을 것이다: 첫째, 민간투자법과 관련 법령에 대한 교육, 둘째, 재무 분석 능력(IRR, NPV, 민감도 분석 등 민간투자사업에서 자주 사용되는 재무 개념), 셋째, 건설 및 운영 실무에 대한 이해(건설 공정, 품질 관리, 운영 효율성 등). </span></p><p><span>프로그램 이수자에게는 민간투자사업 전문 중재인 자격을 부여하고, 이들을 우선적으로 민간투자사업 분쟁의 중재인으로 추천하는 시스템을 고려해 볼 수 있다. 이는 중재의 전문성과 신뢰성을 높이는 효과가 있을 것으로 예상한다.</span></p><h2 id='제8장-결론'><span>제8장 결론</span></h2><h3 id='81-연구-결과의-요약'><span>8.1 연구 결과의 요약</span></h3><p><span>본 연구는 한국 민간투자사업 분쟁해결의 구조적 문제를 분석하고, 분쟁의 효율적인 해결을 위한 법정책적 방안을 제시하였다. 이 글의 결론은 다음과 같다. </span></p><p><span>첫째, 한국 민간투자사업의 분쟁은 실시협약이 갖는 공법상 계약과 행정행위의 이중적 법적 성격에서 비롯되는 구조적 복잡성을 내포하고 있다. 이러한 이중성은 분쟁 발생 시 관할과 준거법 선택에 있어 법적 불확실성을 야기한다. </span></p><p><span>둘째, 현행 분쟁해결 메커니즘은 심각한 기능 부전 상태에 있다. 법원 소송은 장기화, 심리부실, 전문성 부족 문제를 안고 있다. 국제중재는 용인경전철 사례에서 보듯이 99억원 이상의 대리인 법률비용이 소요되는 고비용 구조를 보였다. 민간투자사업분쟁조정위원회는 사실상 기능이 정지된 상태이다. </span></p><p><span>셋째, 용인경전철과 광주순환도로 두 사례의 극명한 대조는 대한상사중재원 중재의 효율성과 가능성을 실증적으로 증명했다. 광주순환도로는 대한상사중재원 국제중재를 통해 4개월 만에 수억원의 비용으로 해결된 반면, 용인경전철은 ICC 국제중재로 18개월 간 99억원 이상이 소요되었다. 이는 4배의 기간 차이와 약 10배 이상의 비용 차이를 보여준다. 특히 광주순환도로 사례에서 국내 당사자들이 합의로 국제중재규칙을 적용한 것은 절차의 유연성과 당사자 자치의 중요성을 보여주는 사례이다. </span></p><p><span>넷째, 표준실시협약 중재조항의 역사적 변천 과정은 정책의 퇴행을 보여준다. 2010년 표준실시협약의 선택적 중재합의는 대법원 판례(2003다318, 2004다42166)와 충돌하는 법적 하자를 안고 있었다. 그러나 2020년 개정은 중재를 후순위로 선택할 수 있도록 하는 방향으로 나아갔다. 이는 용인경전철 사건의 교훈을 잘못 해석한 결과로, 문제의 본질이 중재 자체가 아니라 외국 국제중재의 고비용 구조에 있었음을 간과한 것이다. </span></p><p><span>다섯째, 문화-법적 커뮤니케이션 갭 이론은 국제중재의 고비용 구조를 설명하는 유용한 틀을 제공한다. 한국의 고맥락 문화와 영미법계의 저맥락 문화 간 차이는 국제중재에서 문화적 번역의 필요성, 암묵적 전제의 명시화, 증거 기준의 차이 등으로 인한 추가 비용을 발생시킨다. </span></p><h3 id='82-정책-제언의-종합'><span>8.2 정책 제언의 종합</span></h3><p><span>본 연구는 한국 민간투자사업 분쟁해결 메커니즘의 패러다임 전환을 위해 다음과 같은 구체적 정책 방안을 제시한다.</span></p><p><strong><span>첫째, 표준실시협약의 전면 개정하여 단계적 분쟁해결 절차를 체계화하는 것이다.</span></strong><span> 현행 2020년 표준실시협약 제76조를 개정하여 대한상사중재원 중재를 전속적 분쟁해결 수단으로 명시해야 한다. 협의(30일)-조정(60일)-중재의 3단계 구조를 명확히 하고, 유명무실한 민간투자사업분쟁조정위원회 대신 대한상사중재원의 조정절차를 활용할 수 있도록 한다. 중재절차 중에도 언제든지 조정절차를 이용하도록 하는 중재-조정-중재 매커니즘을 표준화해서 언제든지 당사자들이 스스로 화해할 수 있도록 하고 화해중재판정을 통해 원만한 분쟁 해결을 유도해야 한다. 이는 분쟁의 조기 해결을 유도하고 불필요한 절차 지연을 방지하는 효과가 있다. </span></p><p><strong><span>둘째, 대한상사중재원 국내중재규칙의 개정이다.</span></strong><span> 고액 사건에 대한 중재인 보수를 현실화하기 위해 시간당 보수제 도입 또는 고액사건에 대한 특별요율을 고려할 필요가 있다. 현재 개정이 진행 중인 국제중재규칙과 같이 중재인의 실제 투입 시간에 비례한 보수 체계를 마련함으로써 전문성 있는 중재인의 참여를 유도해야 한다.</span></p><p><strong><span>셋째, 민간투자사업 전문 중재인 육성이다.</span></strong><span> 대한상사중재원은 민간투자법, 재무 분석, 건설 및 운영 실무를 포괄하는 전문 교육 프로그램을 개설해야 한다. 전문 중재인을 양성하고, 이들에게 민간투자사업 전문 중재인 자격을 부여하는 시스템을 구축하는 것을 고려할 필요가 있다. 전문 중재인 풀의 확충은 중재의 전문성과 신뢰성을 제고하는 핵심 요소이다.</span></p><h3 id='83-연구의-한계와-후속-연구-과제'><span>8.3 연구의 한계와 후속 연구 과제</span></h3><p><span>본 연구는 몇 가지 한계를 가지고 있으며, 이는 후속 연구의 과제로 남겨둔다.</span></p><p><span>첫째, 사례 분석이 용인경전철과 광주순환도로 두 건에 한정되었을 뿐만 아니라 두 사건의 비교도 복잡도, 청구금액, 쟁점의 수 등에 대한 비교를 수반하지 않았다. 중재판정문은 비공개로 구체적으로 분석할 수 없었지만 언론에 공개된 사실에 비추어 보았을 때 용인경전철 사건이 광주순환도로 사건에 비해 훨씬 쟁점이 많고, 복잡했던 것으로 이해된다. 따라서 수치의 비교에는 이런 사건의 질적 차이를 고려해야 하나 이 글에서는 해당 차이를 고려하지 못했다. 또한 보다 많은 사례를 수집하여 통계적 분석을 수행한다면 더욱 강력한 실증적 근거를 제시할 수 있으나 두 건의 비교에 그쳤다. 따라서 이 글의 결론을 곧바로 일반화하기에는 한계가 있다. </span></p><p><span>둘째, 프랑스, 독일, 일본 등 주요 국가들의 PPP 분쟁해결 메커니즘에 대한 추가 연구가 필요하다. </span></p><p><span>셋째, 중재 판정의 집행 문제를 깊이 있게 다루지 못했다. </span></p><p><span>넷째, BTL 사업의 특수성을 충분히 반영하지 못했다. 본 연구는 주로 BTO 사업에 초점을 맞췄는데, 정부가 임대료를 지급하는 BTL 사업은 다른 분쟁 양상을 보일 수 있다. </span></p><p><span>다섯째, 고액사건의 중재인에 대하여 시간당 보수제 도입시 부작용이 있을 수 있으나 그에 대한 실증적인 분석이 부족하다. ICC 역시 시간당 보수제를 택하지 않은 원인에 대한 분석과 다른 국제 중재기구 전반에 대한 비교 분석이 필요하다. </span></p><p><span>마지막으로 이론적 분석의 틀을 더 진화시켜 한국형 민자사업 고유의 분쟁 문화와 법적 프레임워크에 대한 독자적 이론 개발이 필요하다.</span></p><h3 id='84-결어'><span>8.4 결어</span></h3><p><span>한국의 민간투자사업은 지난 30년간 양적으로 크게 성장했지만, 분쟁해결 메커니즘은 오히려 퇴보했다. 2020년 표준실시협약이 중재를 배제하고 소송 중심으로 회귀한 것은 명백한 정책 실패이다. 용인경전철의 교훈은 외국 국제중재를 피하라는 것이지, 중재 자체를 후순위화 하라는 것이 아니었다. 광주순환도로 사례는 대한상사중재원 중재가 한국 민간투자사업 분쟁해결의 최적의 대안임을 명확히 보여주었다. 한국법과 한국 실무에 정통한 한국인 중재인이, 한국어로, 한국에서 중재를 진행할 때 가장 효율적이고 공정한 결과를 얻을 수 있다.</span></p><p><span>본 연구가 제시한 정책 방안들이 조속히 실행되어, 한국 민간투자사업이 분쟁의 늪에서 벗어나 본래의 목적인 공공 서비스 제공에 집중할 수 있기를 기대한다. 대한상사중재원 중재와 조정의 활성화는 단순히 분쟁해결 비용을 절감하는 것을 넘어, 민간투자사업의 예측가능성과 안정성을 높여 궁극적으로 국민 복리 증진에 기여할 것이다. 민간투자사업은 재정 제약 하에서 필수 인프라를 공급하는 중요한 정책 수단이다. </span></p><p><span>그러나 분쟁이 장기화되고 고비용화되면, 민간 투자자는 참여를 꺼리고 정부는 재정 부담에 시달리게 된다. 효율적인 분쟁해결 메커니즘의 확립은 민간투자사업의 지속가능성을 위한 필수 조건이다. 유명무실한 민간투자사업분쟁조정위원회 대신 대한상사중재원의 조정절차를 활용하고, 중재-조정-중재 절차의 이점인 화해중재판정을 적극 활용할 필요가 있다.</span></p><p><span>대한상사중재원은 60년의 역사와 전문성을 가진 한국의 대표적 중재기관이다. 이제는 민간투자사업 분야에서도 그 역량을 발휘할 때이다. 정부의 정책 전환, 대한상사중재원의 제도 개선, 그리고 시장 참여자들의 인식 변화가 삼위일체를 이루어 한국형 PPP 분쟁해결 모델을 정착시켜야 한다. </span></p><p><span>2025년은 한국 민간투자사업 분쟁해결 정책의 전환점이 되어야 한다. 더 이상 과거의 실패에 얽매이지 말고, 실증적으로 검증된 대안을 과감히 채택해야 한다. 대한상사중재원 중재와 조정의 활성화야말로 한국 민간투자사업의 미래를 밝히는 열쇠가 될 것이다.</span></p><p>&nbsp;</p><h1 id='부록-중재기관별-비용-3단-비교-분석'><span>[부록] 중재기관별 비용 3단 비교 분석</span></h1><h2 id='kcab-국내중재-vs-kcab-국제중재-vs-icc-국제중재'><span>KCAB 국내중재 vs KCAB 국제중재 vs ICC 국제중재</span></h2><p><strong><span>청구금액: 4,890백만원 (48.9억원)</span></strong><span></span><br/><strong><span>환율: 1 USD = 1,430 KRW (2025년 10월 27일 기준)</span></strong></p><hr /><h2 id='표-1-kcab-국내중재-비용-산정'><span>【표 1】 KCAB 국내중재 비용 산정</span></h2><figure class='table-figure'><table><thead><tr><th><span>비용 항목</span></th><th><span>계산 기준</span></th><th><span>금액 (원)</span></th><th><span>비고</span></th></tr></thead><tbody><tr><td><strong><span>1. 관리요금</span></strong></td><td><span>1.75백만원 + (청구액-1억원) × 0.75%</span></td><td><strong><span>37,625,000</span></strong></td><td><span>약 3,763만원</span></td></tr><tr><td><strong><span>2. 중재인 보수 (3인)</span></strong></td><td><span>분쟁금액 기준 (10억~50억 구간)</span></td><td><strong><span>30,360,000 ~ 126,360,000</span></strong></td><td><span>약 3천만원 ~ 1.26억원</span></td></tr><tr><td><strong><span>총 비용</span></strong></td><td><span>관리요금 + 중재인 보수</span></td><td><strong><span>67,985,000 ~ 163,985,000</span></strong></td><td><strong><span>0.68억원 ~ 1.64억원</span></strong></td></tr></tbody></table></figure><p><strong><span>출처:</span></strong><span> 대한상사중재원 국내중재규칙 (2025. 3. 1. 시행) 요금표 별표</span></p><h3 id='상세-계산'><span>상세 계산</span></h3><h4 id='1-관리요금'><span>1. 관리요금</span></h4><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 11px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">적용 구간: 1억원 초과 ~ 50억원 이하</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">계산식: 1,750,000원 + (4,890,000,000원 - 100,000,000원) × 0.75%</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = 1,750,000 + (4,790,000,000 × 0.0075)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = 1,750,000 + 35,925,000</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = 37,675,000원</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 130px;"></div><div class="CodeMirror-gutters" style="display: none; height: 130px;"></div></div></div></pre><h4 id='2-중재인-보수-3인---단독중재인-아닌-3인-중재부-가정'><span>2. 중재인 보수 (3인 - 단독중재인 아닌 3인 중재부 가정)</span></h4><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 11px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><span><span>​</span>x</span></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">적용 구간: 10억원 초과 ~ 50억원 이하</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">중재인 1인당:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최소: 2,000,000 + (4,890,000,000 - 1,000,000,000) × 0.04%</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = 2,000,000 + 8,120,000 = 10,120,000원</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최대: 4,700,000 + (4,890,000,000 - 1,000,000,000) × 0.09%</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = 4,700,000 + 37,420,000 = 42,120,000원</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">중재인 3인 총액:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최소: 10,120,000 × 3 = 30,360,000원 (약 3천만원)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최대: 42,120,000 × 3 = 126,360,000원 (약 1.26억원)</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 312px;"></div><div class="CodeMirror-gutters" style="display: none; height: 312px;"></div></div></div></pre><hr /><h2 id='표-2-kcab-국제중재-비용-산정'><span>【표 2】 KCAB 국제중재 비용 산정</span></h2><figure class='table-figure'><table><thead><tr><th><span>비용 항목</span></th><th><span>계산 기준</span></th><th><span>금액 (원)</span></th><th><span>비고</span></th></tr></thead><tbody><tr><td><strong><span>1. 관리요금</span></strong></td><td><span>1.3백만원 + (청구액-1억원) × 0.5%</span></td><td><strong><span>25,250,000</span></strong></td><td><span>약 2,525만원</span></td></tr><tr><td><strong><span>2. 중재인 보수 (3인)</span></strong></td><td><span>분쟁금액 기준 (10억~50억 구간)</span></td><td><strong><span>50,175,000 ~ 208,200,000</span></strong></td><td><span>약 5천만원 ~ 2.08억원</span></td></tr><tr><td><strong><span>총 비용</span></strong></td><td><span>관리요금 + 중재인 보수</span></td><td><strong><span>75,425,000 ~ 233,450,000</span></strong></td><td><strong><span>0.75억원 ~ 2.33억원</span></strong></td></tr></tbody></table></figure><p><strong><span>출처:</span></strong><span> 대한상사중재원 국제중재규칙 (2025년 현재) 별표1, 별표2</span></p><h3 id='상세-계산-2'><span>상세 계산</span></h3><h4 id='1-관리요금-2'><span>1. 관리요금</span></h4><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 11px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">적용 구간: 1억원 초과 ~ 50억원 이하 (구간 Ⅳ)</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">계산식: 1,300,000원 + (4,890,000,000원 - 100,000,000원) × 0.5%</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = 1,300,000 + (4,790,000,000 × 0.005)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = 1,300,000 + 23,950,000</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = 25,250,000원</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 130px;"></div><div class="CodeMirror-gutters" style="display: none; height: 130px;"></div></div></div></pre><h4 id='2-중재인-보수-3인'><span>2. 중재인 보수 (3인)</span></h4><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 11px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">적용 구간: 10억원 초과 ~ 50억원 이하 (구간 Ⅴ)</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">중재인 1인당:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최소: 7,000,000 + (4,890,000,000 - 1,000,000,000) × 0.25%</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = 7,000,000 + 9,725,000 = 16,725,000원</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최대: 30,500,000 + (4,890,000,000 - 1,000,000,000) × 1%</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = 30,500,000 + 38,900,000 = 69,400,000원</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">중재인 3인 총액:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최소: 16,725,000 × 3 = 50,175,000원 (약 5천만원)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최대: 69,400,000 × 3 = 208,200,000원 (약 2.08억원)</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 312px;"></div><div class="CodeMirror-gutters" style="display: none; height: 312px;"></div></div></div></pre><hr /><h2 id='표-3-icc-국제중재-비용-산정'><span>【표 3】 ICC 국제중재 비용 산정</span></h2><p><strong><span>청구금액 (USD): $3,419,580.42</span></strong></p><figure class='table-figure'><table><thead><tr><th><span>비용 항목</span></th><th><span>계산 기준 (USD)</span></th><th><span>금액 (USD)</span></th><th><span>금액 (원)</span></th></tr></thead><tbody><tr><td><strong><span>1. Administrative Expenses</span></strong></td><td><span>$31,215 + 0.46% × ($3.42M - $2M)</span></td><td><strong><span>$37,745.07</span></strong></td><td><strong><span>53,975,450원</span></strong><span> (약 5,398만원)</span></td></tr><tr><td><strong><span>2. Arbitrator&#39;s Fees (3인)</span></strong></td><td><span>구간: $2M ~ $5M (×3배)</span></td><td><strong><span>$80,521 ~ $359,749</span></strong></td><td><strong><span>1.15억원 ~ 5.14억원</span></strong></td></tr><tr><td><strong><span>총 비용</span></strong></td><td><span>Admin + Arbitrator Fees</span></td><td><strong><span>$118,266 ~ $397,494</span></strong></td><td><strong><span>1.69억원 ~ 5.68억원</span></strong></td></tr></tbody></table></figure><p><strong><span>출처:</span></strong><span> ICC Arbitration Rules Appendix III (2017 scales)</span></p><h3 id='상세-계산-3'><span>상세 계산</span></h3><h4 id='1-administrative-expenses'><span>1. Administrative Expenses</span></h4><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 11px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">적용 구간: $2,000,001 ~ $5,000,000</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">계산식: $31,215 + 0.46% × ($3,419,580.42 - $2,000,000)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = $31,215 + 0.46% × $1,419,580.42</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = $31,215 + $6,530.07</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = $37,745.07</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">한화: $37,745.07 × 1,430 = 53,975,450원</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 208px;"></div><div class="CodeMirror-gutters" style="display: none; height: 208px;"></div></div></div></pre><h4 id='2-arbitrators-fees-3인'><span>2. Arbitrator&#39;s Fees (3인)</span></h4><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="" style="break-inside: unset;"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 11px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">적용 구간: $2,000,001 ~ $5,000,000</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">중재인 1인당:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최소: $21,517 + 0.375% × $1,419,580.42</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = $21,517 + $5,323.43</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = $26,840.43</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최대: $100,170 + 1.391% × $1,419,580.42</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = $100,170 + $19,746.36</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;  = $119,916.36</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">중재인 3인 총액:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최소: $26,840.43 × 3 = $80,521.28</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; = 115,145,430원 (약 1.15억원)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">  최대: $119,916.36 × 3 = $359,749.09</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; = 514,441,200원 (약 5.14억원)</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 442px;"></div><div class="CodeMirror-gutters" style="display: none; height: 442px;"></div></div></div></pre><hr /><h2 id='표-4-중재기관별-비용-종합-비교-3단-비교'><span>【표 4】 중재기관별 비용 종합 비교 (3단 비교)</span></h2><figure class='table-figure'><table><thead><tr><th><span>중재기관</span></th><th><span>관리비용</span></th><th><span>중재인 보수 (3인)</span></th><th><span>총 비용</span></th><th><span>KCAB 국내 대비 배율</span></th><th><span>ICC 대비 비율</span></th></tr></thead><tbody><tr><td><strong><span>KCAB 국내중재</span></strong></td><td><span>3,763만원</span></td><td><span>0.30억원 ~ 1.26억원</span></td><td><strong><span>0.68억원 ~ 1.64억원</span></strong></td><td><strong><span>기준 (1.0배)</span></strong></td><td><span>40.2% ~ 28.9%</span></td></tr><tr><td><strong><span>KCAB 국제중재</span></strong></td><td><span>2,525만원</span></td><td><span>0.50억원 ~ 2.08억원</span></td><td><strong><span>0.75억원 ~ 2.33억원</span></strong></td><td><strong><span>1.10배 ~ 1.42배</span></strong></td><td><span>44.4% ~ 41.0%</span></td></tr><tr><td><strong><span>ICC 국제중재</span></strong></td><td><span>5,398만원</span></td><td><span>1.15억원 ~ 5.14억원</span></td><td><strong><span>1.69억원 ~ 5.68억원</span></strong></td><td><strong><span>2.49배 ~ 3.46배</span></strong></td><td><strong><span>기준 (100%)</span></strong></td></tr></tbody></table></figure><hr /><h2 id='비용-차이-상세-분석'><span>비용 차이 상세 분석</span></h2><h3 id='1-최소-비용-기준-비교'><span>1. 최소 비용 기준 비교</span></h3><figure class='table-figure'><table><thead><tr><th><span>항목</span></th><th><span>KCAB 국내</span></th><th><span>KCAB 국제</span></th><th><span>ICC 국제</span></th></tr></thead><tbody><tr><td><span>관리비용</span></td><td><span>3,763만원</span></td><td><span>2,525만원</span></td><td><span>5,398만원</span></td></tr><tr><td><span>중재인 보수</span></td><td><span>3,036만원</span></td><td><span>5,018만원</span></td><td><span>1.15억원</span></td></tr><tr><td><strong><span>총액</span></strong></td><td><strong><span>6,799만원</span></strong></td><td><strong><span>7,543만원</span></strong></td><td><strong><span>1.69억원</span></strong></td></tr><tr><td><strong><span>차액 (vs KCAB 국내)</span></strong></td><td><span>-</span></td><td><span>+744만원 (10.9% 증가)</span></td><td><span>+1.01억원 (148.5% 증가)</span></td></tr><tr><td><strong><span>차액 (vs KCAB 국제)</span></strong></td><td><span>-744만원</span></td><td><span>-</span></td><td><span>+9,464만원 (125.5% 증가)</span></td></tr></tbody></table></figure><h3 id='2-최대-비용-기준-비교'><span>2. 최대 비용 기준 비교</span></h3><figure class='table-figure'><table><thead><tr><th><span>항목</span></th><th><span>KCAB 국내</span></th><th><span>KCAB 국제</span></th><th><span>ICC 국제</span></th></tr></thead><tbody><tr><td><span>관리비용</span></td><td><span>3,763만원</span></td><td><span>2,525만원</span></td><td><span>5,398만원</span></td></tr><tr><td><span>중재인 보수</span></td><td><span>1.26억원</span></td><td><span>2.08억원</span></td><td><span>5.14억원</span></td></tr><tr><td><strong><span>총액</span></strong></td><td><strong><span>1.64억원</span></strong></td><td><strong><span>2.33억원</span></strong></td><td><strong><span>5.68억원</span></strong></td></tr><tr><td><strong><span>차액 (vs KCAB 국내)</span></strong></td><td><span>-</span></td><td><span>+6,946만원 (42.4% 증가)</span></td><td><span>+4.04억원 (246.3% 증가)</span></td></tr><tr><td><strong><span>차액 (vs KCAB 국제)</span></strong></td><td><span>-6,946만원</span></td><td><span>-</span></td><td><span>+3.35억원 (143.8% 증가)</span></td></tr></tbody></table></figure><h3 id='3-평균-비용-기준-비교'><span>3. 평균 비용 기준 비교</span></h3><figure class='table-figure'><table><thead><tr><th><span>중재기관</span></th><th><span>평균 총 비용</span></th><th><span>KCAB 국내 대비</span></th><th><span>ICC 대비</span></th></tr></thead><tbody><tr><td><strong><span>KCAB 국내</span></strong></td><td><strong><span>1.16억원</span></strong></td><td><span>기준 (1.0배)</span></td><td><span>51.8%</span></td></tr><tr><td><strong><span>KCAB 국제</span></strong></td><td><strong><span>1.54억원</span></strong></td><td><span>1.33배</span></td><td><span>68.8%</span></td></tr><tr><td><strong><span>ICC 국제</span></strong></td><td><strong><span>3.69억원</span></strong></td><td><span>3.18배</span></td><td><span>100%</span></td></tr></tbody></table></figure><hr /><h1 id='논문-참고문헌'><span>논문 참고문헌</span></h1><h2 id='국문-참고문헌'><span>국문 참고문헌</span></h2><ol start='' ><li><p><span>공공투자관리센터 한국개발연구원, 수익형 민자사업(BTO) 표준실시협약 - 도로사업 -, 2010. 7.</span></p></li><li><p><span>공공투자관리센터 한국개발연구원, 수익형 민자사업(BTO) 표준실시협약 - 도로사업 -, 2020. 7.</span></p></li><li><p><span>기획재정부, 기획재정부 소속 위원회 현황, 2024. 7. 25면.</span></p></li><li><p><span>김대인, “지방자치단체 민간투자사업의 공공성 확보수단에 관한 연구“- 공법상 계약과 행정처분의 관계를 중심으로 -, 지방자치법연구 제19권 제3호 (통권 제63호), 2019.</span></p></li><li><p><span>김도경, “싱가포르협약 비준 이전 국제상사조정의 효력, 보완방안과 상사조정에 적합한 일부 분쟁에 관한 소고“, ｢저스티스｣ 통권 제193호(2022. 12).</span></p></li><li><p><span>김성수, “사회기반시설의 공공성에 대한 법리분석 -관광시설에 대한 민간투자법을 중심으로-”, 한국공법학회 공법연구 제37집 제2호, 2008. 12.</span></p></li><li><p><span>김성수, 이장희, “민간투자사업의 투명성과 지속가능성 보장을 위한 민간투자법의 쟁점”, 토지공법연구 제66집, 한국토지공법학회, 2014. 8.</span></p></li><li><p><span>대법원, 「2024 사법연감』, 대법원 홈페이지 사법연감 통계자료, 2024.</span></p></li><li><p><span>류호연, 「법조경력자 법관임용제도의 입법영향분석」, 국회입법조사처, NARS 입법영향분석 제60호, 2022. 12. 26. </span></p></li><li><p><span>사법정책연구원, 「우리나라의 행정형 ADR 개선방안에 관한 연구(연구책임자: 김봉철)」, 사법정책연구원 연구총서 2019-12.</span></p></li><li><p><span>엄근용, 「재정투자를 보완하는 민간투자사업 활성화」, 건설산업연구원, 건설산업 재탄생 전략: 부록, 2025년 2월.</span></p></li><li><p><span>이문성, 이광윤, “사회기반시설에 대한 민간투자사업법에 따른 행정계약의 법적 성격에 관한 연구(서울시메트로9호선(주)의 서울시 운임신고 반려처분 취소 소송사건을 중심으로), 유럽헌법연구 제17호, 2015. 4. </span></p></li><li><p><span>이상훈, ”민간투자사업 감독명령 분쟁의 쟁점과 시사점-광주2순환도로 및 2019년 선고된 6개의 대법원 판결 사안의 분석“, 충남대학교 법학연구 제30권 제4호, 2019, 11. </span></p></li><li><p><span>이상훈, “민간투자사업 실시협약의 미이행 쌍무계약 해당 여부에 관한 대법원 2021. 5. 6. 선고 2017다273441판결의 쟁점과 함의”, 사법, 통권 57호 2021.</span></p></li><li><p><span>이상훈, “민간투자사업 실시협약 해지와 공익처분의 관계 - 별개설 vs. 일체설 -”, 성균관법학 제39권 제4호, 2018. 12.</span></p></li><li><p><span>한국개발연구원 공공투자관리센터, 「2024년도 민간투자사업 연차보고서」, 2025. 6.</span></p></li><li><p><span>한국개발연구원, 「민간투자사업의 성과분석 및 시사점」, 2014. 11. 4.</span></p></li><li><p><span>한국개발연구원, 「2013년도 정책연구보고서 민간투자사업 관련 분쟁현황 및 분쟁해결 효율화 방안 연구」, 2013. 10.</span></p></li></ol><h2 id='영문-참고문헌'><span>영문 참고문헌</span></h2><ol start='' ><li><p><span>Daniel Kahneman &amp; Amos Tversky, &quot;Advances in Prospect Theory: Cumulative Representation of Uncertainty,&quot; </span><em><span>Journal of Risk and Uncertainty</span></em><span>, vol. 5, no. 4, 1992.</span></p></li><li><p><span>E. Allan Farnsworth, </span><em><span>Farnsworth on Contracts</span></em><span>, 3rd ed., Aspen Publishers, 2004, §7.2; Restatement (Second) of Contracts §213 (1981).</span></p></li><li><p><span>Edward T. Hall, </span><em><span>Beyond Culture</span></em><span>, Anchor Books, 1989 (국문번역: 문화를 넘어서, 에드워드 홀, 최효선 역, 한길사, 2000).</span></p></li><li><p><span>Richard Nisbett, </span><em><span>The Geography of Thought: How Asians and Westerners Think Differently...and Why</span></em><span>, Free Press, 2003 (국문번역: 생각의 지도, 리처드 니스벳, 최인철 옮김, 김영사, 2003).</span></p></li><li><p><span>S.J. Grossman &amp; O.D. Hart, &quot;The Costs and Benefits of Ownership: A Theory of Vertical and Lateral Integration,&quot; </span><em><span>Journal of Political Economy</span></em><span>, vol. 94, no. 4, 1986.</span></p></li></ol><p><strong><span>Abstract</span></strong></p><p><strong><span>Paradigm Shift in Korea&#39;s Public-Private Partnership (PPP) Dispute Resolution Mechanism: A Legal Policy Study for Activating Domestic Arbitration</span></strong></p><p><span>Since the enactment of the Act on Public-Private Partnerships in Infrastructure in 1994, Korea&#39;s PPP projects have experienced explosive growth over 30 years, encompassing 872 projects with a cumulative investment of 142 trillion KRW, significantly contributing to the expansion of national infrastructure such as roads, railways, ports, and sewage facilities. However, the dual legal nature of implementation agreements—as both public law contracts and administrative acts—renders disputes inevitable. The current resolution mechanisms confront a profound structural trilemma. First, court litigation is inefficient due to insufficient expertise, prolonged proceedings stemming from judicial rotations (averaging 4–6 years), and a lack of predictability. Second, foreign-led international arbitration exemplifies exorbitant costs, as seen in the Yongin Light Rail ICC case (legal fees exceeding 99 billion KRW over 18 months), driven by high foreign arbitrator fees, translations, expert witnesses, and cultural-legal gaps. Third, the PPP Dispute Adjustment Committee has been effectively defunct, holding only two meetings with zero budget in the past three years.</span></p><p><span>This study empirically demonstrates the superiority of domestic arbitration through a rigorous quantitative and qualitative comparison of the Yongin Light Rail (ICC) versus Gwangju Ring Road (KCAB) cases: costs differ by a 20-fold margin and durations by 4.5 times (18 months vs. 4 months), underscoring KCAB&#39;s efficiency with Korean arbitrators, language, and procedural familiarity. Theoretically, it elucidates dispute causation via Hart&#39;s incomplete contract theory, highlighting the renegotiation imperatives of long-term contracts, and Hall&#39;s high/low-context cultural gap theory, coupled with the parol evidence rule, which amplifies costs in international arbitration by necessitating exhaustive contextual evidence translation from Korea&#39;s high-context norms to low-context literalism.</span></p><p><span>From a policy perspective, the study proposes a comprehensive overhaul of Standard Implementation Agreement Article 76 and structural reforms: (1) Introduction of mandatory exclusive KCAB arbitration clauses via a three-stage process (consultation: 30 days → adjustment: 60 days → arbitration); (2) Adoption of an Arb-Med-Arb (Arbitration-Mediation-Arbitration) framework to leverage consent awards with judicial enforceability; (3) Hourly remuneration for high-value cases to attract elite arbitrators; and (4) Cultivation of a specialized PPP arbitrator pool through dedicated training programs and certification regimes.</span></p><p><span>This paradigm shift from litigation-centric to arbitration-centric resolution is anticipated to slash dispute resolution costs and timelines, thereby enhancing PPP project stability, invigorating private investment inflows, and ultimately promoting public welfare through reliable access to essential social infrastructure for citizens.</span></p><p><span>Keywords: Public-Private Partnership, PPP projects, ADR, Korean Commercial Arbitration Board(KCAB), Standard Implementation Agreement, Yongin Light Rail, ICC, Gwangju Ring Road, International Arbitration, mediation</span></p><div class='footnotes-area'  ><hr/>
+<div class='footnote-line'><span class='md-fn-count'>1</span> <span>법률 제4786호, 1994년 8월 3일 제정. 현재는 「사회기반시설에 대한 민간투자법」으로 개정.</span> <a name='dfref-footnote-1' href='#ref-footnote-1' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>2</span> <span>한국개발연구원 공공투자관리센터, 『2024년도 민간투자사업 연차보고서』, 2025. 6. 83면.</span> <a name='dfref-footnote-2' href='#ref-footnote-2' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>3</span> <span>한국개발연구원, 『민간투자사업의 성과분석 및 시사점』, 2014. 11. 4., 3, 39, 40면.</span> <a name='dfref-footnote-3' href='#ref-footnote-3' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>4</span> <span>법률 제7386호, 2005. 1. 27. 전부개정. 법명 변경 포함.</span> <a name='dfref-footnote-4' href='#ref-footnote-4' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>5</span> <span>한국개발연구원 공공투자관리센터, 각주 2의 글. 5면.</span> <a name='dfref-footnote-5' href='#ref-footnote-5' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>6</span> <span>김대인, 『지방자치단체 민간투자사업의 공공성 확보수단에 관한 연구』- 공법상 계약과 행정처분의 관계를 중심으로 -, 지방자치법연구 제19권 제3호 (통권 제63호), 2019, 229면.</span> <a name='dfref-footnote-6' href='#ref-footnote-6' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>7</span> <span>대법원, 『2024 사법연감』, 대법원 홈페이지 사법연감 통계자료, 2024, </span><a href='https://www.scourt.go.kr/img/pub/jur_2024_Book9.pdf' target='_blank' class='url'>https://www.scourt.go.kr/img/pub/jur_2024_Book9.pdf</a><span>, 125-128면, 339면.</span> <a name='dfref-footnote-7' href='#ref-footnote-7' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>8</span> <span>류호연, 『법조경력자 법관임용제도의 입법영향분석』, 국회입법조사처, NARS 입법영향분석 제60호, 2022. 12. 26. 35-36면</span> <a name='dfref-footnote-8' href='#ref-footnote-8' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>9</span> <span>&#39;경전철 또 84억 물어줘야&#39; 용인신문, 2013. 1. 11. </span><a href='https://www.yonginilbo.com/mobile/article.html?no=34292' target='_blank' class='url'>https://www.yonginilbo.com/mobile/article.html?no=34292</a><span> 2025. 10. 28. 최종방문, &#39;용인경전철 국제중재&#39; 관련, 용인시에 무슨 일이…&#39;, 리걸타임즈, 2017. 9. 24. </span><a href='https://www.legaltimes.co.kr/news/articleView.html?idxno=34147' target='_blank' class='url'>https://www.legaltimes.co.kr/news/articleView.html?idxno=34147</a><span> 2025. 10. 28. 최종방문, &#39;7600억원 분쟁&#39; 용인경전철 국제중재 용인시 로펌 선정 논란, 리걸타임즈, 2011. 10. 8. </span><a href='https://www.legaltimes.co.kr/news/articleView.html?idxno=13940' target='_blank' class='url'>https://www.legaltimes.co.kr/news/articleView.html?idxno=13940</a><span> 2025. 10. 28. 최종방문</span> <a name='dfref-footnote-9' href='#ref-footnote-9' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>10</span> <span>LCIA 중재인 보수는 LCIA Court가 사건의 상황을 고려하여 시간당 £250에서 £650 사이로 결정하며, 이는 약 USD305~793에 해당한다. 환율 1 USD = 1,430 KRW(2025년 10월 27일 시장환율 기준)를 적용하여 환산하면, 중재인의 시간당 보수는 약 436,150원에서 1,133,990원까지 책정된다(LCIA-Costs-and-Duration-Analysis-2024.pdf, p.7, </span><a href='https://www.acerislaw.com/wp-content/uploads/2025/01/LCIA-Costs-and-Duration-Analysis-2024.pdf' target='_blank' class='url'>https://www.acerislaw.com/wp-content/uploads/2025/01/LCIA-Costs-and-Duration-Analysis-2024.pdf</a><span>). ICC의 경우 청구액 금액 구간별 최소, 최대 중재인 보수가 규정되어 있고, 실제 소요시간 등을 고려해서 ICC가 중재인 보수를 결정한다. 용인경전철 사건의 최종중재판정금액 7,786억원은 최대구간에 해당하고, 위 동일 환율을 적용할 경우 중재인 보수는 최소 180,629,810원에서 최대 859,559,000원이다. ICC Arbitration Rules 2021, Appendix III, p.61, 63, ICC Arbitration Rules 2021, Appendix III, Article 2 (Costs and Fees), p.58 (</span><a href='https://iccwbo.org/wp-content/uploads/sites/3/2020/12/icc-2021-arbitration-rules-2014-mediation-rules-english-version.pdf' target='_blank' class='url'>https://iccwbo.org/wp-content/uploads/sites/3/2020/12/icc-2021-arbitration-rules-2014-mediation-rules-english-version.pdf</a><span>) 2025. 10. 28. 최종방문</span> <a name='dfref-footnote-10' href='#ref-footnote-10' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>11</span> <span>문화를 넘어서, 에드워드 홀, 최효선 역, 한길사, 2000, 생각의 지도, 리처드 니스벳, 최인철 옮김, 김영사, 2003 참조</span> <a name='dfref-footnote-11' href='#ref-footnote-11' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>12</span> <span>국제중재 과정에서 중재인은 객관성과 중립성을 유지해야 하지만, 심리학적 연구에 따르면 아무리 전문적으로 훈련된 중재인이라도 confirmation bias(확증 편향), conformity bias, authority bias 등 다양한 무의식적 편견의 영향에서 완전히 자유로울 수 없다. 특히 첫 인상이나 예비적 판단이 형성되면, 이후 증거 및 주장 역시 자신이 세운 예단에 부합하는 방향으로 해석·채택하는 경향이 강해진다. 이러한 편견은 사법적 절차의 공정성을 위협할 수 있으므로, 제도적으로 다양한 배경(성별, 국적, 직업, 학력 등)을 가진 중재인 구성을 통해 편견이 패널 전체의 결론에 결정적 영향을 미치지 못하도록 견제할 필요가 있다. Gatehouse Chambers, &quot;Unconscious Bias in International Arbitration,&quot; </span><a href='https://Gatehouselaw.co.uk'><span>Gatehouselaw.co.uk</span></a><span>, 2021. </span><a href='https://gatehouselaw.co.uk/unconscious-bias-in-international-arbitration/' target='_blank' class='url'>https://gatehouselaw.co.uk/unconscious-bias-in-international-arbitration/</a><span> 2025. 10. 28. 최종방문</span> <a name='dfref-footnote-12' href='#ref-footnote-12' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>13</span> <span>기획재정부, 기획재정부 소속 위원회 현황, 2024. 7. 25면.</span> <a name='dfref-footnote-13' href='#ref-footnote-13' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>14</span> <span>사법정책연구원, 우리나라의 행정형 ADR 개선방안에 관한 연구(연구책임자: 김봉철), 사법정책연구원 연구총서 2019-12, 98~109면.</span> <a name='dfref-footnote-14' href='#ref-footnote-14' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>15</span> <span>한국방송공사(KBS, 이하 &quot;공사&quot;)의 사장이 공사와 과세관청사이의 조세소송을 법원에 의한 조정으로 종결한 것을 검찰은 공사의 사장이 &quot;경영책임의 회피 및 사장직 연임 등의 개인적 이익을 위하여 공사의 이익에 명백하게 반하는 불합리한 내용의 조정안을 제시하면서 무리하게 조정을 추진함으로써 공사에게 재산상 손해를 가하였다&quot;고 주장하였으나 1심, 항소심, 상고심 모두 공사의 사장에게 무죄를 인정하였다(대판 2012. 1. 12, 2010도15129). 해당 사건에서 검찰은 예비적 공소사실로 &quot;공사가 이 사건 조세소송에서 조정을 추진한 동기와 과정, 조정안의 내용 등 그 판시와 같은 여러 사정을 종합하여 피고인이 이 사건 조세소송의 조정 과정에서 공사에게 보다 유리한 내용으로 조정안을 관철하지 못한 것&quot;이 배임행위에 해당한다고 주장하였으나 사실심과 법률심 모두 예비적 공소사실에 대해서도 무죄로 판단하였다. 해당 사건을 비롯하여 대법원은 업무상 배임의 고의와 관련하여 &quot;문제된 경영상의 판단에 이르게 된 경위와 동기, 판단대상인 사업의 내용, 기업이 처한 경제적 상황, 손실발생의 개연성과 이익획득의 개연성 등 제반 사정에 비추어 자기 또는 제3자가 재산상 이익을 취득한다는 인식과 본인에게 손해를 가한다는 인식 아래 행하여지는 의도적 행위임이 인정되어야 한다&quot;고 판단한다(대판 2004. 7. 22. 2002도4229, 대판 2010. 1. 14, 2007도10415 등 참조).</span> <a name='dfref-footnote-15' href='#ref-footnote-15' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>16</span> <span>Daniel Kahneman, &amp; Amos Tversky, &quot;Advances in prospect theory: Cumulative representation of uncertainty&quot;. Journal of Risk and Uncertainty. 1992, pp. 297–323.</span> <a name='dfref-footnote-16' href='#ref-footnote-16' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>17</span> <span>1. 「고등교육법」에 따른 학교에서 법률학, 경영학, 경제학, 회계학 또는 공학을 가르치는 조교수 이상의 직에 5년 이상 있거나 있었던 자 2. 변호사의 자격이 있는 자로서 판사ㆍ검사 또는 변호사의 실무경력이 5년 이상인 자 3. 민간투자사업의 설계ㆍ건설ㆍ자금조달 또는 운영에 대한 학식과 경험이 풍부한 자로서 대통령령으로 정하는 요건에 해당하는 자</span> <a name='dfref-footnote-17' href='#ref-footnote-17' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>18</span> <span>기획재정부, 각주 13의 글 24면.</span> <a name='dfref-footnote-18' href='#ref-footnote-18' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>19</span> <span>김도경, 싱가포르협약 비준 이전 국제상사조정의 효력, 보완방안과 상사조정에 적합한 일부 분쟁에 관한 소고, ｢저스티스｣ 통권 제193호(2022. 12), 15-16면.</span> <a name='dfref-footnote-19' href='#ref-footnote-19' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>20</span> <span>예컨대, 독일의 조정법 제5조 제1항 및 및 제6조, 2017년 9월 1일 시행된 독일 연방법무부령(ZMediatAusbV)에 따르면 조정인이 되기 위해서는 120시간의 교육이 필요하다. 1. 조정의 입문과 조정의 기초 18시간 2. 조정절차의 과정과 대강구조 (Ablauf und Rahmenbedingungen) 30시간 3. 협상기법과 협상능력 12시간 4. 대화진행과 의사소통기법(Kommunikationstechniken) 18시간 5, 갈등해결능력(Konfliktkompetenz) 12시간 6. 조정에 관한 법 6시간 7. 조정에서의 법 12시간 8. 전문적 능력, 책임과 역할이해 12시간 합계 120시간. 전세계 유일한 조정인 연합인 국제조정기구(International Mediation Institute)가 조정인 인증을 하는 최소의무교육 시간은 40시간이다. IMI는 의무교육 이외에 모의조정시험, 실무 경험 등을 종합하여 조정인을 인증(certify)한다. </span><a href='https://imimediation.org/about/quality-assurance/' target='_blank' class='url'>https://imimediation.org/about/quality-assurance/</a><span> 2025. 10. 28. 최종방문</span> <a name='dfref-footnote-20' href='#ref-footnote-20' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>21</span> <span>사실관계는 각주 9의 글을 비롯하여, 대법원 2020. 7. 29 선고 2017두63467 주민소송 판결문(</span><a href='https://www.scourt.go.kr/sjudge/1596420603073_111003.pdf' target='_blank' class='url'>https://www.scourt.go.kr/sjudge/1596420603073_111003.pdf</a><span>), 수원지방법원 2017. 1. 16. 선고 2013구합9299 판결문(</span><a href='https://www.law.go.kr/LSW/precInfoP.do?precSeq=224477' target='_blank' class='url'>https://www.law.go.kr/LSW/precInfoP.do?precSeq=224477</a><span>), &#39;용인경전철 &#39;7600억 갈등&#39; 결국 국제중재&#39;, 세계일보 2011. 2. 22.자 기사(</span><a href='https://www.segye.com/newsView/20110221005795' target='_blank' class='url'>https://www.segye.com/newsView/20110221005795</a><span>), 용인경전철 개통지연, 국제중재로 판가름, 조선일보, 2011. 2. 22.자 기사 (</span><a href='https://www.chosun.com/site/data/html_dir/2011/02/21/2011022102650.html' target='_blank' class='url'>https://www.chosun.com/site/data/html_dir/2011/02/21/2011022102650.html</a><span>), 용인경전철 갈등 &#39;국제 법정&#39;행, 경향신문, 2011. 2. 22.자 기사(</span><a href='https://www.khan.co.kr/article/201102212237235' target='_blank' class='url'>https://www.khan.co.kr/article/201102212237235</a><span>)를 바탕으로 사실관계 재정리. 2025. 10. 28. 최종방문</span> <a name='dfref-footnote-21' href='#ref-footnote-21' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>22</span> <span>맥쿼리한국인프라투융자회사 공시, &quot;광주순환도로투자(주) 미지급 자금제공금 청구 중재 신청&quot; (2021. 8. 13).</span> <a name='dfref-footnote-22' href='#ref-footnote-22' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>23</span> <span>맥쿼리한국인프라투융자회사 공시, &quot;광주순환도로투자(주) 미지급 자금제공금 청구 중재 판정&quot; (2021. 12. 16).</span> <a name='dfref-footnote-23' href='#ref-footnote-23' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>24</span> <span>대한상사중재원 국제중재규칙 (2025년 현재), 제50조~제53조(중재비용), 별표1(신청요금과 관리요금에 관한 규정), 별표2(중재인의 수당과 경비에 관한 규정)</span> <a name='dfref-footnote-24' href='#ref-footnote-24' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>25</span> <span>대한상사중재원 국제중재규칙 별표1 제2조 제1항 단계 Ⅳ: &quot;100,000,000원 초과 5,000,000,000원 이하: 1,300,000원 + (분쟁금액 - 100,000,000원) × 0.5%&quot;</span> <a name='dfref-footnote-25' href='#ref-footnote-25' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>26</span> <span>대한상사중재원 국제중재규칙 별표2 제1조 제1항 구간 Ⅴ: &quot;1,000,000,000원 초과 5,000,000,000원 이하, 최소: 7,000,000원 + (분쟁금액 - 1,000,000,000원) × 0.25%, 최대: 30,500,000원 + (분쟁금액 - 1,000,000,000원) × 1%&quot;</span> <a name='dfref-footnote-26' href='#ref-footnote-26' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>27</span> <span>계산 상세: 관리요금 25,250,000원 + 중재인 보수(3인) 최소 50,175,000원 = 75,425,000원, 관리요금 25,250,000원 + 중재인 보수(3인) 최대 208,200,000원 = 233,450,000원.</span> <a name='dfref-footnote-27' href='#ref-footnote-27' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>28</span> <span>환율은 2025년 10월 27일 기준 시장 환율을 적용하였으며, 실제 중재 시점의 환율에 따라 달러 기준 비용은 변동될 수 있다.</span> <a name='dfref-footnote-28' href='#ref-footnote-28' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>29</span> <span>ICC Arbitration Rules (2021 edition), Appendix III: Arbitration Costs and Fees (2017 scales), Article 38(1): Administrative Expenses.</span> <a name='dfref-footnote-29' href='#ref-footnote-29' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>30</span> <span>ICC Arbitration Rules Appendix III, 2017 scales: USD 2,000,001 ~ USD 5,000,000 구간, Minimum: USD 21,517 + 0.375% of excess over USD 2,000,000, Maximum: USD 100,170 + 1.391% of excess over USD 2,000,000. 3인 중재판정부는 1인 보수의 3배 적용.</span> <a name='dfref-footnote-30' href='#ref-footnote-30' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>31</span> <span>비용 배율 계산: ICC 평균 3.69억원 ÷ KCAB 평균 1.54억원 = 약 2.40배. 최소 비용 기준 1.69억원 ÷ 0.75억원 = 2.25배, 최대 비용 기준 5.68억원 ÷ 2.33억원 = 2.44배.</span> <a name='dfref-footnote-31' href='#ref-footnote-31' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>32</span> <span>국내중재규칙과 함께 비교한 3단 비교는 이글 말미의 부록 참고. 현재 대한상사중재원의 국제중재규칙은 개정 절차를 진행하고 있다고 알려져 있다.</span> <a name='dfref-footnote-32' href='#ref-footnote-32' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>33</span> <span>공공투자관리센터 한국개발연구원, 수익형 민자사업(BTO) 표준실시협약 - 도로사업 -, 2010. 7.</span> <a name='dfref-footnote-33' href='#ref-footnote-33' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>34</span> <span>법조신문 2025. 10. 23.자 &quot;선택적 중재 조항, 원칙적 무효설 재고해야&quot; </span><a href='https://news.koreanbar.or.kr/news/articleView.html?idxno=34401' target='_blank' class='url'>https://news.koreanbar.or.kr/news/articleView.html?idxno=34401</a> <a name='dfref-footnote-34' href='#ref-footnote-34' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>35</span> <span>한국개발연구원, 2013년도 정책연구보고서 민간투자사업 관련 분쟁현황 및 분쟁해결 효율화 방안 연구, 2013. 10., 217면.</span> <a name='dfref-footnote-35' href='#ref-footnote-35' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>36</span> <span>Farnsworth, E. Allan. </span><em><span>Farnsworth on Contracts</span></em><span>, 3rd ed., Aspen Publishers, 2004, §7.2; Restatement (Second) of Contracts §213 (1981)</span> <a name='dfref-footnote-36' href='#ref-footnote-36' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>37</span> <span>불완전계약이론(incomplete contracts theory)은 현실에서 모든 권리와 의무를 계약서에 완벽히 규정하는 것이 불가능하므로(불완전계약), 잔여 통제권(residual rights of control) 즉, 소유권을 누가 가질지가 중요하다는 점을 강조합니다. Grossman과 Hart(1986)는 소유권이 잔여 권리에 대한 통제임을 설명하며, 한쪽이 잔여 권리를 가지면 다른 쪽이 해당 통제권을 상실하여 효율성 왜곡이 발생할 수 있음을 주장했다. Grossman, S.J. &amp; Hart, O.D. (1986). The Costs and Benefits of Ownership: A Theory of Vertical and Lateral Integration. </span><em><span>Journal of Political Economy</span></em><span>, 94(4): 691-719. (</span><a href='https://dash.harvard.edu/entities/publication/73120378-84bb-6bd4-e053-0100007fdf3b' target='_blank' class='url'>https://dash.harvard.edu/entities/publication/73120378-84bb-6bd4-e053-0100007fdf3b</a><span>)</span> <a name='dfref-footnote-37' href='#ref-footnote-37' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>38</span> <span>국토교통부, 정책정보, 민자사업 추진방식 비교(BTO-rs 및 BTO-a), 2019. </span><a href='https://www.molit.go.kr/USR/policyData/m_34681/dtl.jsp?search=&amp;srch_dept_nm=&amp;srch_dept_id=&amp;srch_usr_nm=&amp;srch_usr_titl=Y&amp;srch_usr_ctnt=&amp;search_regdate_s=&amp;search_regdate_e=&amp;psize=10&amp;s_category=p_sec_10&amp;p_category=&amp;lcmspage=1&amp;id=4443' target='_blank' class='url'>https://www.molit.go.kr/USR/policyData/m_34681/dtl.jsp?search=&srch_dept_nm=&srch_dept_id=&srch_usr_nm=&srch_usr_titl=Y&srch_usr_ctnt=&search_regdate_s=&search_regdate_e=&psize=10&s_category=p_sec_10&p_category=&lcmspage=1&id=4443</a><span>, 주무관청의 수요위험부담에 대한 대법원 2021. 2. 10. 선고 2020두36854 판결(실시협약변경 조정신청) 참조.</span> <a name='dfref-footnote-38' href='#ref-footnote-38' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>39</span> <span>엄근용, 「재정투자를 보완하는 민간투자사업 활성화」, 건설산업연구원, 건설산업 재탄생 전략: 부록, 2025년 2월, 109면.</span> <a name='dfref-footnote-39' href='#ref-footnote-39' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>40</span> <span>&quot;마창대교 요금 2,500원 유지…&#39;실질적인 인하 협상 어려워&#39;&quot;, KBS뉴스, 2022년 1월 6일, </span><a href='https://news.kbs.co.kr/news/pc/view/view.do?ncd=5366457' target='_blank' class='url'>https://news.kbs.co.kr/news/pc/view/view.do?ncd=5366457</a><span>, &quot;이재명 일산대교 통행료 무료화에…여당서도 국민연금 재정 악화 비판&quot;, 한국경제, 2021년 9월 10일, </span><a href='https://www.hankyung.com/article/2021091076741' target='_blank' class='url'>https://www.hankyung.com/article/2021091076741</a><span>. 2025. 10. 28. 최종방문</span> <a name='dfref-footnote-40' href='#ref-footnote-40' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>41</span> <span>대한상사중재원 홈페이지 </span><a href='https://www.kcab.or.kr/main/main.do' target='_blank' class='url'>https://www.kcab.or.kr/main/main.do</a><span>, KCAB International 홈페이지 </span><a href='http://www.kcabinternational.or.kr/main/main.do' target='_blank' class='url'>http://www.kcabinternational.or.kr/main/main.do</a><span> 참조. 국제중재규칙 제30조(심리)는 온라인 심리를 명시하고 있다.</span> <a name='dfref-footnote-41' href='#ref-footnote-41' title='back to document' class='reversefootnote' >↩</a></div>
+<div class='footnote-line'><span class='md-fn-count'>42</span> <span>대한상사중재원 홈페이지 중재인 현황 </span><a href='https://www.kcab.or.kr/intervention/intervention_person.do' target='_blank' class='url'>https://www.kcab.or.kr/intervention/intervention_person.do</a><span> 2025. 10. 28. 최종방문</span> <a name='dfref-footnote-42' href='#ref-footnote-42' title='back to document' class='reversefootnote' >↩</a></div></div></div></div>
+</body>
+</html>
